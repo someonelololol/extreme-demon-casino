@@ -1,1 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extreme Demon Casino 😈 (dinheiro falso)</title>
+<style>
+:root{--bg:#0f0f10;--p:#161617;--p2:#1d1d1f;--tx:#ececec;--mu:#8a8a90;--ac:#e5484d;--g:#d9d9d9;--ln:#2c2c2f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;min-height:100vh;overflow-x:hidden}
+.bgsq{display:none}
+header,main,footer{max-width:1000px;margin:auto;padding:14px 16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ln)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:1rem}
+.ed{width:42px;height:42px;object-fit:contain;animation:pulse 3s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--ln);padding:7px 12px;border-radius:2px}.chip b{color:var(--tx)}
+button{font:inherit;cursor:pointer;border:1px solid var(--tx);background:transparent;color:var(--tx);padding:9px 16px;border-radius:2px;transition:.2s}
+button:hover:not(:disabled){background:var(--tx);color:var(--bg);transform:translateY(-2px)}button:disabled{opacity:.35;cursor:not-allowed}
+button.alt{border-color:var(--ln);color:var(--mu)}button.alt:hover:not(:disabled){border-color:var(--tx)}button.sm{padding:5px 10px;font-size:.8rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0}nav button{white-space:nowrap}nav button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.panel{border:1px solid var(--ln);padding:24px 18px;margin-top:10px;display:none;text-align:center;animation:in .35s}
+.panel.on{display:block}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h2{margin-bottom:6px;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:1.05rem}.mu{color:var(--mu);font-size:.85rem;margin:4px auto 14px;max-width:640px;line-height:1.5}
+.wheelbox{position:relative;width:min(320px,84vw);margin:16px auto}
+#wheel{width:100%;height:auto;transition:transform 5.2s cubic-bezier(.12,.7,.1,1);border-radius:50%;border:1px solid var(--ln)}
+.ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:1.6rem;z-index:2}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
+input,select{background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:2px;padding:9px;font:inherit;max-width:100%}
+input[type=range]{padding:0;width:min(320px,80vw)}
+.crate{font-size:5rem;display:inline-block}.shake{animation:shake .6s 3}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.coin{width:110px;height:110px;border-radius:50%;margin:10px auto;display:grid;place-items:center;font-size:2.6rem;border:2px solid var(--tx)}
+.flip{animation:flip 1.2s}@keyframes flip{to{transform:rotateY(1440deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;margin-top:12px}
+.card{--c:#888;background:var(--p);border:1px solid var(--c);border-radius:2px;overflow:hidden;text-align:left;transition:.2s;position:relative}
+.card:hover{transform:translateY(-3px)}
+.art{aspect-ratio:16/10;position:relative;background:linear-gradient(135deg,hsl(var(--h) 25% 20%),hsl(var(--h) 20% 9%));display:grid;place-items:center;overflow:hidden}
+.art img.th{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art img.ed{width:46px;height:46px;object-fit:contain;animation:none;opacity:.8}
+.rk{position:absolute;top:16px;left:6px;background:#000a;padding:1px 7px;font-weight:700;font-size:.78rem;color:var(--c);z-index:2}
+.card h4{padding:8px 10px 0;font-size:.85rem}.card small{display:block;padding:0 10px 8px;color:var(--c);font-size:.75rem}
+.card.lock{filter:grayscale(1) brightness(.45)}.cnt{position:absolute;top:16px;right:6px;background:var(--c);color:#111;padding:0 6px;font-weight:700;z-index:2}
+.hb{position:absolute;top:0;left:0;right:0;height:10px;background:#000b;z-index:5}.hb i{display:block;height:100%;width:0;background:var(--ac);transition:width 5s linear}
+.grid .card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.modal{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:50;padding:16px}.modal.on{display:grid}
+.reveal{width:min(280px,90vw);animation:pop .6s cubic-bezier(.2,1.4,.4,1);text-align:center}.reveal .card{margin:16px 0}
+.reveal.wide{width:min(640px,94vw);max-height:88vh;overflow:auto}.reveal.wide .card{margin:0}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.big{font-size:1.15rem;font-weight:700;margin:8px 0;min-height:1.4em}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg);border:1px solid var(--tx);padding:9px 18px;z-index:99;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
+.cf{position:fixed;top:-20px;width:8px;height:12px;z-index:60;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.duo{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}.duo .card{width:190px}
+.rar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:.72rem}.rar span{padding:2px 8px;border:1px solid var(--c);color:var(--c)}
+.reels{display:flex;gap:10px;justify-content:center;margin:16px}.reels span{width:80px;height:96px;border:1px solid var(--ln);display:grid;place-items:center;font-size:2.8rem;background:var(--p)}
+.reels span.spin{animation:bob .15s infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.cups{display:flex;gap:18px;justify-content:center;margin:20px 0}.cup{width:86px;height:104px;font-size:2.4rem;padding:0}
+.cup.shuf{animation:shuf .35s infinite}@keyframes shuf{25%{transform:translateX(-32px)}75%{transform:translateX(32px)}}.cup.up{transform:translateY(-14px)}
+#crm,#dn{font-size:3.2rem;font-weight:700;margin:14px;font-variant-numeric:tabular-nums}.boom{animation:shake .4s 2;color:var(--ac)}
+.mmr{display:flex;gap:8px;justify-content:center;align-items:center;margin:6px}.mmr i{width:26px;height:26px;border-radius:50%;border:1px solid var(--ln)}.mmr span{width:90px;text-align:left;letter-spacing:3px}
+.pal button{width:36px;height:36px;border-radius:50%;padding:0;border-color:var(--ln)}
+.about{text-align:left;max-width:680px;margin:auto;line-height:1.65;font-size:.9rem}.about h3{margin:18px 0 6px;font-size:.95rem;text-transform:uppercase;letter-spacing:1px}.about li{margin-left:18px;margin-bottom:4px}
+footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
+</style></head><body>
+<div class="bgsq" id="bg"></div>
+<header>
+ <div class="logo"><img class="ed" data-ed alt="Extreme Demon"><span>Extreme Demon Casino</span></div>
+ <div class="stats"><div class="chip">moedas <b id="coins">0</b></div><div class="chip">giros grátis <b id="free">0</b></div><div class="chip">coleção <b id="own">0</b>/220</div><button class="alt" id="bonus">+ moedas</button></div>
+</header>
+<main>
+<div class="chip" style="text-align:center;margin:4px 0;border-radius:12px">⚠️ Jogo de brincadeira: só moedas falsas, nenhum dinheiro real. Ranking baseado na AREDL (top 220).</div>
+<nav id="nav"></nav>
+
+<section class="panel on" id="p-roleta"><h2>Roleta de Demons</h2><p class="mu">Custa <b id="rc"></b> moedas. Você tem 4 giros grátis para começar!</p>
+ <div class="wheelbox"><div class="ptr">🔻</div><canvas id="wheel" width="500" height="500"></canvas></div>
+ <button id="spin">GIRAR</button><div class="rar" id="rar"></div></section>
+
+<section class="panel" id="p-caixa"><h2>Caixa Misteriosa</h2><p class="mu">400 moedas. Garante Épico ou melhor!</p>
+ <div class="crate" id="crate">📦</div><div><button id="open">ABRIR CAIXA</button></div></section>
+
+<section class="panel" id="p-coin"><h2>Cara ou Coroa</h2><p class="mu">Aposte moedas. Acertou, ganha o dobro (chance de 42%).</p>
+ <div class="coin" id="cn" data-ed2>😈</div>
+ <div class="row"><input id="bet" type="number" min="10" value="50" style="width:110px"><button data-s="Cara">CARA</button><button data-s="Coroa" class="alt">COROA</button></div><div class="big" id="cres"></div></section>
+
+<section class="panel" id="p-hl"><h2>Mais ou Menos</h2><p class="mu">O demon da direita é mais difícil ou mais fácil que o da esquerda? Cada acerto da sequência paga mais.</p>
+ <div class="duo"><div id="hlA"></div><div id="hlB"></div></div>
+ <div class="row"><button id="hard">MAIS DIFÍCIL</button><button id="easy" class="alt">MAIS FÁCIL</button></div><div class="big" id="hres">Sequência: 0</div></section>
+
+<section class="panel" id="p-up"><h2>Upgrade Arriscado</h2><p class="mu">Aposte um demon seu: 35% de chance de virar um mais difícil. Se perder, ele some!</p>
+ <div class="row"><select id="upsel"></select><button id="upgo">ARRISCAR</button></div><div id="upinfo" class="mu"></div></section>
+
+<section class="panel" id="p-col"><h2>Coleção</h2><p class="mu"><b>Segure</b> o dedo/mouse por 5 segundos em cima de um demon seu para vender <b>uma</b> cópia dele.</p><div class="grid" id="grid"></div></section>
+
+<section class="panel" id="p-slot"><h2>Slot Machine</h2><p class="mu">Três símbolos iguais pagam muito; dois iguais devolvem a aposta. Tabela: 💀 x5 · 🔥 x8 · ⭐ x12 · 7️⃣ x25 · 💎 x50 · 😈 x100.</p>
+ <div class="reels"><span id="r0">😈</span><span id="r1">😈</span><span id="r2">😈</span></div>
+ <div class="row"><input id="sbet" type="number" min="10" value="50" style="width:110px"></div><div class="qb" data-q="#sbet"></div>
+ <div class="row"><button id="sgo">GIRAR</button></div><div class="big" id="sres"></div></section>
+
+<section class="panel" id="p-gacha"><h2>Gacha de Demons</h2><p class="mu">1 puxada = 200 moedas, 10 puxadas = 1800. Pity: a cada 40 puxadas sem Mítico ou Apex, a próxima é garantida. Em 10 puxadas, pelo menos 1 é Épico ou melhor.</p>
+ <div class="big">Pity: <span id="pity">0</span>/40</div><div class="row"><button data-g="1">PUXAR x1</button><button data-g="10">PUXAR x10</button></div></section>
+
+<section class="panel" id="p-cod"><h2>Código do Abismo</h2>
+ <p class="mu">O cofre escolheu 4 raridades (cores) em ordem, e elas podem se repetir. Monte um palpite de 4 cores e envie. ● = cor certa no lugar certo. ○ = cor certa no lugar errado (não diz qual). Descubra o código em até 8 tentativas: quanto menos tentativas, mais paga (de x15 na 1ª até x1.1 na 8ª). Dica: use o resultado de cada rodada para eliminar cores e posições.</p>
+ <div class="row"><input id="cbet" type="number" min="10" value="100" style="width:110px"><button id="cdgo">COMEÇAR</button></div><div class="qb" data-q="#cbet"></div>
+ <div id="cdrows"></div><div class="pal row" id="cdpal"></div><div class="row"><button class="alt" id="cdback">APAGAR</button><button id="cdsend">ENVIAR PALPITE</button></div><div class="big" id="cdinfo"></div></section>
+
+<section class="panel" id="p-dado"><h2>Dados</h2><p class="mu">Escolha sua chance: quanto menor, mais paga. O dado vai de 1 a 100.</p>
+ <div id="dn">--</div><div class="row"><input type="range" id="dt" min="5" max="95" value="50"></div><div class="mu" id="dtv"></div>
+ <div class="row"><input id="dbet" type="number" min="10" value="50" style="width:110px"><button id="dgo">ROLAR</button></div><div class="qb" data-q="#dbet"></div><div class="big" id="dres"></div></section>
+
+<section class="panel" id="p-crash"><h2>Crash</h2><p class="mu">O multiplicador sobe até explodir em um momento aleatório. Saque antes disso para ganhar aposta x multiplicador. Se explodir, você perde tudo.</p>
+ <div id="crm">x1.00</div><div class="row"><input id="crbet" type="number" min="10" value="50" style="width:110px"><button id="cgo">APOSTAR</button></div><div class="qb" data-q="#crbet"></div><div class="big" id="crres"></div></section>
+
+<section class="panel" id="p-copo"><h2>Jogo dos Copos</h2><p class="mu">Paga 120 moedas. Embaralhe e escolha um dos 3 copos: se achar o demon, ganha um demon de verdade (raro ou melhor com alguma sorte).</p>
+ <div class="cups"><button class="cup">🥤</button><button class="cup">🥤</button><button class="cup">🥤</button></div><div class="row"><button id="cpgo">EMBARALHAR (120)</button></div><div class="big" id="cpres"></div></section>
+
+<section class="panel" id="p-sobre"><h2>Sobre o site</h2><div class="about">
+<p>Isto é um joguinho de <b>apostas de mentira</b> com os Extreme Demons de Geometry Dash. Todas as moedas são falsas, nada custa dinheiro real e nada aqui pode ser sacado ou comprado.</p>
+<h3>Como funciona</h3><ul><li>Você começa com moedas e 4 giros grátis na roleta para pegar seus primeiros demons.</li><li>Os 220 demons seguem o ranking da AREDL (lista de Extreme Demons): quanto mais perto do #1, mais difícil, mais raro e mais valioso.</li><li>Raridades: Apex (1–5, 0,5%), Mítico (6–20, 2,5%), Lendário (21–45, 7%), Épico (46–80, 15%), Raro (81–105, 25%), Comum (106–125, 25%), Básico (126–170, 15%), Fácil (171–220, 10%).</li><li>Do 151 ao 220 são demons da Legacy List, que não tem ordem de dificuldade definida, então a ordem deles é aproximada.</li></ul>
+<h3>Os jogos</h3><ul><li><b>Roleta e Caixa:</b> ganham demons. Gacha e Copos também.</li><li><b>Slots, Dados, Crash, Cara/Coroa e Código:</b> apostam moedas.</li><li><b>Mais ou Menos:</b> adivinhe qual demon é mais difícil; acertos em sequência pagam mais.</li><li><b>Upgrade:</b> arrisque um demon seu por um mais difícil (35% de chance).</li></ul>
+<h3>Coleção, venda e salvamento</h3><ul><li>Na Coleção, segure o dedo ou mouse 5 segundos em um demon seu para vender uma cópia.</li><li>Seu progresso é salvo automaticamente no navegador. Se limpar os dados do site, ele some.</li></ul>
+<h3>Aviso</h3><p>Projeto de fã, sem ligação com RobTop, a AREDL ou o Pointercrate. Em apostas reais o dinheiro some rápido e pode viciar, aqui é só diversão.</p></div></section>
+</main>
+<footer>Fan project não oficial. Dados do ranking: AREDL/Demonlist. Imagens vêm de links externos; se algum falhar, aparece uma arte gerada.</footer>
+<div class="modal" id="modal"><div class="reveal" id="rv"></div></div><div id="toast"></div>
+
+<script>
+/* ====== CONFIG: troque os links se quiser ====== */
+const ICON_URL="https://i.imgur.com/FkRJ4CJ.png"; // ícone de Extreme Demon (se não carregar, usa o desenho vetorial embutido)
+const THUMB=id=>`https://levelthumbs.prevter.me/thumbnail/${id}`; // miniaturas por ID do nível no GD
+const AREDL_API="https://api.aredl.net/v2/api/aredl/levels"; // tenta pegar IDs reais ao abrir o site
+const ROUL=150,CRATE=400;
+const NAMES="GRIEF,Artemis 13,Society,Thinking Space II,Amethyst,Flamewall,Tidal Wave,Green Bullet,ORBIT,Antarctic Lights,Nullscapes,Quanteuse processing,BOOBAWAMBA,The Bloop,Every End,Ashley Wave Trials,Silent clubstep,Ultra Paracosm,Penumbral,andromeda,KILLSTEALER,Subsuming Vortex,Anathema,Defeated Circles,Avernus,FOREST OF SPIKES,Acheron,METROPOLIS,Spectre,Menace,Abyss of Darkness,Tunnel of Despair,Kyouki,Sacrifice,Based After Based,cognitohazard,The Lightning Rod,Maniacal Chains,Slaughterhouse,Subterminal Point,KOCMOC,BEING HOME,Deimos,CHIL,zorin,Prismline,Sakupen Circles,The Salt Factory,Master of Puppets,Silentlocked,Eyes in the Water,CONVULSION,Snowbound,Firework,Through The Gates,Apocalyptic Trilogy,Pinnacle of Life,KOSETSU,BLAZEIT,Voltage,NOMAD,NervHell,Loops of Fury,Fracture,poocubed,Calibrate,MINUSdry,Deadlier Clubstep,The Hallucination,COMBUSTION,Saul Goodman,BRITNEY NO SCLEARS,Stellar Night,Gaggatrondra,Sevvend Clubstep,Edge of Destiny,Losing Your Mind,Haunted Ship,The Plunge,Solar Flare,The Catacombs,LIMBO,Codependence,Collapse,Belladonna,Mayhem,CHROMACAVE,Wavterminal,walter white,Infinite Chaos,Make Paul Dance,Operation Evolution,Damascus,Decks Dark,SARYYX NEVER CLEAR,The Yangire,Climax,ORDINARY,Sinister Silence,THE JET ENGINE,Coalescence,Midnight,Doppler,Cimmerian Shade,PSYCHOPATH,TrakineS,Between Duality,arcturus,Diabolic ClubStep,BEELINE,DreamStep,Sonic Wave Infinity,Tartarus,Waterfall,Jigsaw,Delta,Trickshot,BPATA MPAKA,Natural Disaster,The Wonder of You,Dualist,Sanctity,The Golden,frame reframe,Oblivion,Viprin UFO,NETWORK,ATOMIC CANNON Mk III,Terminal Rampancy,Verdant Landscape,Levigo,Checked Steam,Heavenly Sakupen,UNKNOWN,SPIRIT OVERCLOCK,azure blast,Shukketsu,Breakcore,idontknowwhatthisis,Critical Heat,WOBBLING MACHINE,Crystal Crusher,limbo but uwu ig idk,Graceful,paranoia,Starlit Stroll,The Paroxysm of Rage,Blood Echo,Aerial Gleam,DISCONNECT,VOID,Henken,Starlight Summit,Trueffet,adjunto adnominal,Kenos,Fragile,chrome hearts,Esfera,Silent Lunch,Destruction 19,in this,NEUTRA,ROCKBOTTOM,Dark Dimension,Swing Swing,Guideless Goobering,Hard Machine,DISSONANCE,Crackhead Circles,Time Lapse,Zodiac,Lotus Flower,Scream Machine,Goober Rage Stage,Axinie,GLUNGUS ADVENTURES,Judgement Knights,BLITZ,Widestep,Lithium,Keres,IRIS,Galeforce,Cold Sweat,Frost Spirit,Ascent,Promethean,Thinking Space,Dry Out Copyable 2,Calculator Core,Renevant,ConClusion,We Are Not The Same,Trotil,Disconnected Descent,Instinct,Sky Shredder,shimmer,Crimson Planet,DIRECTIONS,ATOMIC CANNON Mk II,Axiom Asterism,Indivine,Cognition,Neon Skyline,CORRODERE,Cosmic Cyclone,qoUEO,SARY NEVER CLEAR,Gloxinia,ta1LSD0ll,Rigel,Scrubbabingo force,Call Me Maybe,RUST,SAND SAILOR,Akashic Records,meow hard,Lucid Nightmares".split(",");
+const KNOWN={1:149992717,2:148598469,3:127323087,4:119544028,5:119550490,6:126242564,7:86407629,8:142896409,9:133175713,10:144988390};
+const D=NAMES.map((n,i)=>({r:i+1,n,id:KNOWN[i+1]||null}));
+const T=[{k:"A",n:"Apex",max:5,w:.5,c:"#ffd34d"},{k:"M",n:"Mítico",max:20,w:2.5,c:"#ff4d6d"},{k:"L",n:"Lendário",max:45,w:7,c:"#ff9f1c"},{k:"E",n:"Épico",max:80,w:15,c:"#b05cff"},{k:"R",n:"Raro",max:105,w:25,c:"#3ea6ff"},{k:"C",n:"Comum",max:125,w:25,c:"#7fe08a"},{k:"B",n:"Básico",max:170,w:15,c:"#4dd8d0"},{k:"F",n:"Fácil",max:220,w:10,c:"#c9c9c9"}];
+T.forEach((t,i)=>t.min=i?T[i-1].max+1:1);
+const tier=r=>T.find(t=>r<=t.max), val=r=>Math.round(2500/Math.pow(r,.7));
+const FB="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M18 30L10 6l26 14zM82 30l8-24-26 14z" fill="#b3001b"/><circle cx="50" cy="55" r="38" fill="#e8173b" stroke="#600" stroke-width="4"/><path d="M26 44l22 10-22 6zM74 44L52 54l22 6z" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="40" cy="55" r="4"/><circle cx="60" cy="55" r="4"/><path d="M30 78q20-14 40 0" stroke="#000" stroke-width="5" fill="none"/></svg>');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let S={coins:500,free:4,own:{},bonusAt:0,streak:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem("edc")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("edc",JSON.stringify(S))}catch(e){}ui()};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function ui(){const pe=$("#pity");if(pe)pe.textContent=S.pity||0;$("#coins").textContent=S.coins.toLocaleString("pt-BR");$("#free").textContent=S.free;$("#own").textContent=Object.keys(S.own).length;
+ $("#spin").textContent=S.free?`GIRAR GRÁTIS (${S.free})`:`GIRAR (${ROUL} 🪙)`;}
+function imgs(){$$("img[data-ed]").forEach(i=>{i.src=ICON_URL;i.onerror=()=>{i.onerror=null;i.src=FB}})}
+function card(d,o={}){const t=tier(d.r);return `<div class="card ${o.lock?"lock":""}" style="--c:${t.c}" ${o.attr||""}><div class="art" style="--h:${(d.r*47)%360}">
+ ${d.id?`<img class="th" loading="lazy" src="${THUMB(d.id)}" onerror="this.remove()">`:""}<img class="ed" src="${ICON_URL}" onerror="this.onerror=null;this.src='${FB}'" ${d.id?'style="display:none"':""}>
+ <span class="rk">#${o.hide?"?":d.r}</span>${o.cnt>1?`<span class="cnt">x${o.cnt}</span>`:""}</div><h4>${o.hide?"???":d.n}</h4><small>${t.n} • ${val(d.r)} 🪙</small></div>`}
+function pickTier(w){w=w||T.map(t=>t.w);let x=Math.random()*w.reduce((a,b)=>a+b),i=0;while(x>w[i]){x-=w[i];i++}return T[i]}
+const pickDemon=t=>D[rnd(t.min,t.max)-1];
+function give(d){S.own[d.r]=(S.own[d.r]||0)+1;save()}
+function confetti(c){for(let i=0;i<70;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${c};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+function reveal(d,title){const t=tier(d.r);$("#rv").className="reveal";$("#rv").innerHTML=`<div class="big" style="color:${t.c}">${title||"Você ganhou!"}</div>${card(d,{})}<div class="big" style="color:${t.c}">${t.n.toUpperCase()}</div><button onclick="$('#modal').classList.remove('on')">OK</button>`;
+ $("#modal").classList.add("on");confetti(t.c)}
+/* abas */
+const TABS=[["roleta","Roleta"],["caixa","Caixa"],["slot","Slots"],["gacha","Gacha"],["cod","Código"],["dado","Dados"],["crash","Crash"],["copo","Copos"],["coin","Cara/Coroa"],["hl","Mais ou Menos"],["up","Upgrade"],["col","Coleção"],["sobre","Sobre"]];
+$("#nav").innerHTML=TABS.map(([k,n],i)=>`<button class="${i?"alt":"on"}" data-t="${k}">${n}</button>`).join("");
+$("#nav").onclick=e=>{const k=e.target.dataset.t;if(!k)return;$$("#nav button").forEach(b=>b.className=b.dataset.t==k?"on":"alt");$$(".panel").forEach(p=>p.classList.toggle("on",p.id=="p-"+k));if(k=="col")grid();if(k=="up")upsel()}
+/* roleta */
+const SEG="CRBELRFCEMCRBAF".split("");const wc=$("#wheel"),cx=wc.getContext("2d");let rot=0,busy=false;
+function drawWheel(){const n=SEG.length,a=2*Math.PI/n;SEG.forEach((k,i)=>{const t=T.find(x=>x.k==k);cx.beginPath();cx.moveTo(250,250);cx.arc(250,250,245,i*a-Math.PI/2-a/2,(i+1)*a-Math.PI/2-a/2);cx.fillStyle=t.c;cx.fill();cx.strokeStyle="#0b0614";cx.lineWidth=4;cx.stroke();
+ cx.save();cx.translate(250,250);cx.rotate(i*a);cx.fillStyle="#150a25";cx.font="bold 19px sans-serif";cx.textAlign="center";cx.fillText(t.n.toUpperCase(),0,-185);cx.restore()});
+ cx.beginPath();cx.arc(250,250,48,0,7);cx.fillStyle="#0b0614";cx.fill();const im=new Image();im.onload=()=>cx.drawImage(im,210,210,80,80);im.onerror=()=>{im.onerror=null;im.src=FB};im.src=ICON_URL;}
+$("#rar").innerHTML=T.map(t=>`<span style="--c:${t.c}">${t.n} ${t.w}%</span>`).join("");$("#rc").textContent=ROUL;
+$("#spin").onclick=()=>{if(busy)return;if(S.free)S.free--;else if(S.coins>=ROUL)S.coins-=ROUL;else return toast("Sem moedas! Use '+ moedas' ou venda demons.");save();busy=true;$("#spin").disabled=true;
+ const t=pickTier(),idx=SEG.map((k,i)=>k==t.k?i:-1).filter(i=>i>=0),i=idx[rnd(0,idx.length-1)],a=360/SEG.length;
+ rot+=360*6+(360-(rot%360))-i*a+rnd(-10,10);wc.style.transform=`rotate(${rot}deg)`;
+ setTimeout(()=>{const d=pickDemon(t);give(d);busy=false;$("#spin").disabled=false;reveal(d)},5400)};
+/* caixa */
+$("#open").onclick=()=>{if(S.coins<CRATE)return toast("Moedas insuficientes!");S.coins-=CRATE;save();const c=$("#crate");c.classList.add("shake");$("#open").disabled=true;
+ setTimeout(()=>{c.classList.remove("shake");$("#open").disabled=false;const t=pickTier([1,5,19,75,0,0,0,0]),d=pickDemon(t);give(d);reveal(d,"A caixa abriu!")},1900)};
+/* cara ou coroa */
+$$("[data-s]").forEach(b=>b.onclick=()=>{const v=Math.floor(+$("#bet").value);if(!(v>=10))return toast("Aposta mínima: 10");if(v>S.coins)return toast("Moedas insuficientes!");S.coins-=v;save();
+ const win=Math.random()<.42,c=$("#cn");c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");
+ setTimeout(()=>{if(win){S.coins+=v*2;confetti("#ffd34d")}save();$("#cres").textContent=win?`🎉 Ganhou +${v} 🪙`:`💀 Perdeu ${v} 🪙`},1200)});
+/* mais ou menos */
+let A,B;function hlNew(){A=B||D[rnd(0,D.length-1)];do B=D[rnd(0,D.length-1)];while(B.r==A.r||Math.abs(B.r-A.r)>40);$("#hlA").innerHTML=card(A);$("#hlB").innerHTML=card(B,{hide:true})}
+function hl(hard){const ok=hard?B.r<A.r:B.r>A.r;$("#hlB").innerHTML=card(B);if(ok){S.streak++;const g=20*S.streak;S.coins+=g;$("#hres").textContent=`✅ Acertou! +${g} 🪙 • Sequência: ${S.streak}`}else{S.streak=0;$("#hres").textContent="❌ Errou! Sequência zerada."}save();$("#hard").disabled=$("#easy").disabled=true;setTimeout(()=>{$("#hard").disabled=$("#easy").disabled=false;hlNew()},1500)}
+$("#hard").onclick=()=>hl(1);$("#easy").onclick=()=>hl(0);
+/* upgrade */
+function upsel(){const o=Object.keys(S.own).map(Number).sort((a,b)=>b-a);$("#upsel").innerHTML=o.length?o.map(r=>`<option value="${r}">#${r} ${D[r-1].n} (x${S.own[r]})</option>`).join(""):"<option value=''>Você não tem demons</option>";}
+$("#upgo").onclick=()=>{const r=+$("#upsel").value;if(!r||r==1)return toast(r==1?"O #1 já é o topo!":"Escolha um demon");S.own[r]--;if(!S.own[r])delete S.own[r];
+ if(Math.random()<.35){const nr=Math.max(1,rnd(Math.max(1,Math.floor(r*.45)),r-1)),d=D[nr-1];give(d);reveal(d,"UPGRADE DEU CERTO!")}else{toast("💥 O demon foi destruído!");save()}upsel()};
+/* coleção */
+function grid(){$("#grid").innerHTML=D.map(d=>card(d,{lock:!S.own[d.r],hide:!S.own[d.r],cnt:S.own[d.r],attr:`data-r="${d.r}"`})).join("")}
+let hold=null;const stop=()=>{if(hold){clearTimeout(hold.t);hold.bar.remove();hold=null}};
+$("#grid").addEventListener("pointerdown",e=>{const c=e.target.closest("[data-r]");if(!c)return;const r=+c.dataset.r;if(!S.own[r])return toast("Você ainda não tem esse demon");stop();
+ const bar=document.createElement("div");bar.className="hb";bar.innerHTML="<i></i>";c.appendChild(bar);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.firstChild.style.width="100%"));
+ hold={c,bar,t:setTimeout(()=>{stop();if(!S.own[r])return;S.own[r]--;if(!S.own[r])delete S.own[r];S.coins+=val(r);save();grid();toast(`Vendido: ${D[r-1].n} (+${val(r)} 🪙)`)},5000)}});
+["pointerup","pointercancel"].forEach(v=>document.addEventListener(v,stop));
+$("#grid").addEventListener("pointerout",e=>{if(hold&&!hold.c.contains(e.relatedTarget))stop()});
+$("#grid").addEventListener("contextmenu",e=>e.preventDefault());
+/* bônus */
+$("#bonus").onclick=()=>{const w=30000-(Date.now()-S.bonusAt);if(w>0)return toast(`Espere ${Math.ceil(w/1000)}s`);S.bonusAt=Date.now();S.coins+=100;save();toast("+100 moedas falsas!")};
+
+/* ===== novos jogos ===== */
+function bet(id){const v=Math.floor(+$(id).value);if(!(v>=10)){toast("Aposta mínima: 10");return 0}if(v>S.coins){toast("Moedas insuficientes!");return 0}S.coins-=v;save();return v}
+$$(".qb").forEach(e=>{e.className="row";e.innerHTML=[["-10",-10],["+10",10],["+100",100],["x2","x2"],["MAX","max"]].map(([t,v])=>`<button class="alt sm" data-q="${e.dataset.q}" data-v="${v}">${t}</button>`).join("")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;const i=$(b.dataset.q),v=b.dataset.v;let n=+i.value||10;n=v=="max"?S.coins:v=="x2"?n*2:n+ +v;i.value=Math.max(10,Math.min(n,Math.max(10,S.coins)))});
+/* slots */
+const SY=[["💀",30,5],["🔥",25,8],["⭐",20,12],["7️⃣",12,25],["💎",8,50],["😈",5,100]];
+const sp=()=>{let x=Math.random()*100;for(const s of SY){if(x<s[1])return s;x-=s[1]}return SY[0]};let sb=false;
+$("#sgo").onclick=()=>{if(sb)return;const v=bet("#sbet");if(!v)return;sb=true;$("#sres").textContent="";const res=[sp(),sp(),sp()];let done=0;
+ [0,1,2].forEach(i=>{const el=$("#r"+i);el.classList.add("spin");const iv=setInterval(()=>el.textContent=SY[rnd(0,5)][0],70);setTimeout(()=>{clearInterval(iv);el.textContent=res[i][0];el.classList.remove("spin");if(++done==3)fin()},900+i*600)});
+ function fin(){sb=false;const e=res.map(r=>r[0]);let w=0;if(e[0]==e[1]&&e[1]==e[2])w=v*res[0][2];else if(e[0]==e[1]||e[1]==e[2]||e[0]==e[2])w=v;S.coins+=w;save();
+  $("#sres").textContent=w>v?`Ganhou +${w-v}`:w==v?"Duas iguais: aposta devolvida":`Perdeu ${v}`;if(w>=v*5)confetti("#ececec")}};
+/* gacha */
+function gp(){S.pity=(S.pity||0)+1;const t=S.pity>=40?pickTier([1,4,0,0,0,0,0,0]):pickTier();if(t.k=="A"||t.k=="M")S.pity=0;return t}
+$$("[data-g]").forEach(b=>b.onclick=()=>{const n=+b.dataset.g,c=n==1?200:1800;if(S.coins<c)return toast("Moedas insuficientes!");S.coins-=c;const rs=[];let good=0;
+ for(let i=0;i<n;i++){let t=gp();if(n==10&&i==9&&!good&&T.indexOf(t)>3)t=pickTier([0,0,0,1,0,0,0,0]);if(T.indexOf(t)<=3)good=1;rs.push(pickDemon(t))}
+ rs.forEach(d=>S.own[d.r]=(S.own[d.r]||0)+1);save();rs.sort((a,b)=>a.r-b.r);
+ $("#rv").className="reveal wide";$("#rv").innerHTML=`<div class="big">Resultado</div><div class="grid">${rs.map(d=>card(d)).join("")}</div><div class="row"><button onclick="$('#modal').classList.remove('on')">OK</button></div>`;
+ $("#modal").classList.add("on");confetti(tier(rs[0].r).c)});
+/* código (mastermind) */
+const COL=T.slice(0,6),PAY=[0,15,10,6,4,3,2,1.5,1.1];let cd=null;
+$("#cdpal").innerHTML=COL.map((t,i)=>`<button data-c="${i}" style="background:${t.c}" title="${t.n}"></button>`).join("");
+function cdDraw(){const dot=i=>`<i style="background:${i==null?"transparent":COL[i].c}"></i>`;
+ $("#cdrows").innerHTML=cd?cd.rows.map(r=>`<div class="mmr">${r.g.map(dot).join("")}<span>${"●".repeat(r.a)}${"○".repeat(r.b)}</span></div>`).join("")+(cd.over?(cd.won?"":`<div class="mmr">${cd.s.map(dot).join("")}<span>código</span></div>`):`<div class="mmr">${[0,1,2,3].map(k=>dot(cd.g[k])).join("")}</div>`):""}
+$("#cdgo").onclick=()=>{if(cd&&!cd.over)return toast("Partida em andamento");const v=bet("#cbet");if(!v)return;cd={v,s:[0,0,0,0].map(()=>rnd(0,5)),g:[],rows:[],over:false};cdDraw();$("#cdinfo").textContent="Tentativa 1/8"};
+$("#cdpal").onclick=e=>{const b=e.target.closest("[data-c]");if(!b||!cd||cd.over||cd.g.length>3)return;cd.g.push(+b.dataset.c);cdDraw()};
+$("#cdback").onclick=()=>{if(cd&&!cd.over){cd.g.pop();cdDraw()}};
+$("#cdsend").onclick=()=>{if(!cd||cd.over)return;if(cd.g.length<4)return toast("Escolha 4 cores");const g=cd.g;let a=0,sc=[0,0,0,0,0,0],gc=[0,0,0,0,0,0];
+ g.forEach((x,i)=>{if(x==cd.s[i])a++;else{sc[cd.s[i]]++;gc[x]++}});const b=sc.reduce((t,n,i)=>t+Math.min(n,gc[i]),0);cd.rows.push({g:[...g],a,b});cd.g=[];
+ if(a==4){cd.over=cd.won=true;const w=Math.floor(cd.v*PAY[cd.rows.length]);S.coins+=w;save();$("#cdinfo").textContent=`Código quebrado em ${cd.rows.length} tentativa(s)! +${w-cd.v}`;confetti("#ececec")}
+ else if(cd.rows.length==8){cd.over=true;$("#cdinfo").textContent=`Acabaram as tentativas. Você perdeu ${cd.v}.`}else $("#cdinfo").textContent=`Tentativa ${cd.rows.length+1}/8`;cdDraw()};
+/* dados */
+const dtu=()=>{$("#dtv").textContent=`Ganha se cair em ${$("#dt").value} ou menos (${$("#dt").value}%) • paga x${(96/$("#dt").value).toFixed(2)}`};$("#dt").oninput=dtu;dtu();
+$("#dgo").onclick=()=>{const bt=$("#dgo");if(bt.disabled)return;const v=bet("#dbet");if(!v)return;bt.disabled=true;const t=+$("#dt").value,r=rnd(1,100),el=$("#dn");const iv=setInterval(()=>el.textContent=rnd(1,100),50);
+ setTimeout(()=>{clearInterval(iv);el.textContent=r;bt.disabled=false;if(r<=t){const w=Math.floor(v*96/t);S.coins+=w;$("#dres").textContent=`Ganhou +${w-v}`;if(w>=v*3)confetti("#ececec")}else $("#dres").textContent=`Perdeu ${v}`;save()},900)};
+/* crash */
+let cr=null;function crEnd(win){clearInterval(cr.iv);const v=cr.v,m=cr.m;if(win){const w=Math.floor(v*m);S.coins+=w;save();$("#crres").textContent=`Sacou em x${m.toFixed(2)} (+${w-v})`}else{$("#crres").textContent=`Explodiu em x${cr.cp.toFixed(2)}! Perdeu ${v}`;const e=$("#crm");e.classList.add("boom");setTimeout(()=>e.classList.remove("boom"),900)}cr=null;$("#cgo").textContent="APOSTAR"}
+$("#cgo").onclick=()=>{if(cr){crEnd(true);return}const v=bet("#crbet");if(!v)return;const cp=Math.min(200,Math.max(1,.96/(1-Math.random())));cr={v,m:1,cp};$("#crres").textContent="";$("#cgo").textContent="SACAR";
+ cr.iv=setInterval(()=>{cr.m*=1.012;if(cr.m>=cp){$("#crm").textContent="x"+cp.toFixed(2);crEnd(false)}else $("#crm").textContent="x"+cr.m.toFixed(2)},50)};
+/* copos */
+let cpS=null;const cups=()=>$$(".cup");
+$("#cpgo").onclick=()=>{if(cpS)return;if(S.coins<120)return toast("Moedas insuficientes!");S.coins-=120;save();cpS={w:rnd(0,2),ok:false};cups().forEach(c=>{c.className="cup shuf";c.textContent="🥤"});$("#cpres").textContent="Embaralhando...";
+ setTimeout(()=>{cpS.ok=true;cups().forEach(c=>c.classList.remove("shuf"));$("#cpres").textContent="Escolha um copo!"},1500)};
+cups().forEach((c,i)=>c.onclick=()=>{if(!cpS||!cpS.ok)return;const w=cpS.w;cpS.ok=false;cups().forEach((e,j)=>{e.classList.add("up");e.textContent=j==w?"😈":"·"});
+ if(i==w){const d=pickDemon(pickTier([0,2,8,25,35,30,0,0]));give(d);setTimeout(()=>reveal(d,"Achou o demon!"),800)}else $("#cpres").textContent="Errou!";
+ setTimeout(()=>{cpS=null;cups().forEach(e=>{e.className="cup";e.textContent="🥤"})},1800)});
+/* fundo animado */
+$("#bg").innerHTML=Array.from({length:22},()=>`<i style="--x:${rnd(0,98)}%;--s:${rnd(18,60)}px;--d:${rnd(12,28)}s;--c:hsl(${rnd(280,350)} 90% 60%);animation-delay:-${rnd(0,20)}s"></i>`).join("");
+/* tenta pegar IDs reais da AREDL (se o navegador permitir) */
+fetch(AREDL_API).then(r=>r.json()).then(a=>{(a.data||a).forEach(l=>{const d=D.find(x=>x.n.toLowerCase()==String(l.name).toLowerCase());if(d&&l.level_id)d.id=l.level_id});grid();hlNew()}).catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+imgs();drawWheel();hlNew();ui();
+</script></body></html>
 
