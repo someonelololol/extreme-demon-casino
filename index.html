@@ -24,6 +24,7 @@ h2{margin-bottom:6px;font-weight:700;letter-spacing:1px;text-transform:uppercase
 .wheelbox{position:relative;width:min(320px,84vw);margin:16px auto}
 #wheel{width:100%;height:auto;transition:transform 5.2s cubic-bezier(.12,.7,.1,1);border-radius:50%;border:1px solid var(--ln)}
 .ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:1.6rem;z-index:2}
+.row button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px 0}
 input,select{background:var(--p);color:var(--tx);border:1px solid var(--ln);border-radius:2px;padding:9px;font:inherit;max-width:100%}
 input[type=range]{padding:0;width:min(320px,80vw)}
@@ -70,9 +71,9 @@ footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
 <div class="chip" style="text-align:center;margin:4px 0;border-radius:12px">⚠️ Jogo de brincadeira: só moedas falsas, nenhum dinheiro real. Ranking baseado na AREDL (top 220).</div>
 <nav id="nav"></nav>
 
-<section class="panel on" id="p-roleta"><h2>Roleta de Demons</h2><p class="mu">Custa <b id="rc"></b> moedas. Você tem 4 giros grátis para começar!</p>
+<section class="panel on" id="p-roleta"><h2>Roleta de Demons</h2><p class="mu">Custa <b id="rc"></b> moedas por giro. Escolha quantos giros fazer de uma vez: as cartas aparecem uma por vez e você clica para avançar. Você tem 4 giros grátis para começar!</p>
  <div class="wheelbox"><div class="ptr">🔻</div><canvas id="wheel" width="500" height="500"></canvas></div>
- <button id="spin">GIRAR</button><div class="rar" id="rar"></div></section>
+ <div class="row" id="rsel"></div><button id="spin">GIRAR</button><div class="rar" id="rar"></div></section>
 
 <section class="panel" id="p-caixa"><h2>Caixa Misteriosa</h2><p class="mu">400 moedas. Garante Épico ou melhor!</p>
  <div class="crate" id="crate">📦</div><div><button id="open">ABRIR CAIXA</button></div></section>
@@ -143,7 +144,7 @@ const save=()=>{try{localStorage.setItem("edc",JSON.stringify(S))}catch(e){}ui()
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function ui(){const pe=$("#pity");if(pe)pe.textContent=S.pity||0;$("#coins").textContent=S.coins.toLocaleString("pt-BR");$("#free").textContent=S.free;$("#own").textContent=Object.keys(S.own).length;
- $("#spin").textContent=S.free?`GIRAR GRÁTIS (${S.free})`:`GIRAR (${ROUL} 🪙)`;}
+ {const n=window.RN||1,f=Math.min(S.free,n),c=(n-f)*ROUL;$("#spin").textContent=`GIRAR x${n} (${f?f+" grátis":""}${f&&c?" + ":""}${c?c+" moedas":""})`}}
 function imgs(){$$("img[data-ed]").forEach(i=>{i.src=ICON_URL;i.onerror=()=>{i.onerror=null;i.src=FB}})}
 function card(d,o={}){const t=tier(d.r);return `<div class="card ${o.lock?"lock":""}" style="--c:${t.c}" ${o.attr||""}><div class="art" style="--h:${(d.r*47)%360}">
  ${d.id?`<img class="th" loading="lazy" src="${THUMB(d.id)}" onerror="this.remove()">`:""}<img class="ed" src="${ICON_URL}" onerror="this.onerror=null;this.src='${FB}'" ${d.id?'style="display:none"':""}>
@@ -164,10 +165,20 @@ function drawWheel(){const n=SEG.length,a=2*Math.PI/n;SEG.forEach((k,i)=>{const 
  cx.save();cx.translate(250,250);cx.rotate(i*a);cx.fillStyle="#150a25";cx.font="bold 19px sans-serif";cx.textAlign="center";cx.fillText(t.n.toUpperCase(),0,-185);cx.restore()});
  cx.beginPath();cx.arc(250,250,48,0,7);cx.fillStyle="#0b0614";cx.fill();const im=new Image();im.onload=()=>cx.drawImage(im,210,210,80,80);im.onerror=()=>{im.onerror=null;im.src=FB};im.src=ICON_URL;}
 $("#rar").innerHTML=T.map(t=>`<span style="--c:${t.c}">${t.n} ${t.w}%</span>`).join("");$("#rc").textContent=ROUL;
-$("#spin").onclick=()=>{if(busy)return;if(S.free)S.free--;else if(S.coins>=ROUL)S.coins-=ROUL;else return toast("Sem moedas! Use '+ moedas' ou venda demons.");save();busy=true;$("#spin").disabled=true;
- const t=pickTier(),idx=SEG.map((k,i)=>k==t.k?i:-1).filter(i=>i>=0),i=idx[rnd(0,idx.length-1)],a=360/SEG.length;
+window.RN=1;
+$("#rsel").innerHTML=[1,10,50,100,500].map(n=>`<button class="alt sm${n==1?" on":""}" data-n="${n}">x${n}</button>`).join("");
+$("#rsel").onclick=e=>{const b=e.target.closest("[data-n]");if(!b||busy)return;window.RN=+b.dataset.n;$$("#rsel button").forEach(x=>x.classList.toggle("on",x==b));ui()};
+$("#spin").onclick=()=>{if(busy)return;const n=window.RN,f=Math.min(S.free,n),c=(n-f)*ROUL;if(S.coins<c)return toast("Moedas insuficientes! Use '+ moedas' ou venda demons.");S.free-=f;S.coins-=c;
+ const rs=[];for(let k=0;k<n;k++)rs.push(pickDemon(pickTier()));rs.forEach(d=>S.own[d.r]=(S.own[d.r]||0)+1);save();busy=true;$("#spin").disabled=true;
+ const t=tier(rs[0].r),idx=SEG.map((k,i)=>k==t.k?i:-1).filter(i=>i>=0),i=idx[rnd(0,idx.length-1)],a=360/SEG.length;
  rot+=360*6+(360-(rot%360))-i*a+rnd(-10,10);wc.style.transform=`rotate(${rot}deg)`;
- setTimeout(()=>{const d=pickDemon(t);give(d);busy=false;$("#spin").disabled=false;reveal(d)},5400)};
+ setTimeout(()=>{busy=false;$("#spin").disabled=false;n==1?reveal(rs[0]):seq(rs,0)},5400)};
+function seq(rs,i){const rv=$("#rv");rv.style.animation="none";void rv.offsetWidth;rv.style.animation="";rv.className="reveal";
+ if(i>=rs.length){const m={};rs.forEach(d=>m[d.r]=(m[d.r]||0)+1);const u=Object.keys(m).map(Number).sort((a,b)=>a-b);rv.className="reveal wide";
+  rv.innerHTML=`<div class="big">Resumo: ${rs.length} giros</div><div class="grid">${u.map(r=>card(D[r-1],{cnt:m[r]})).join("")}</div><div class="row"><button onclick="$('#modal').classList.remove('on')">OK</button></div>`;return}
+ const d=rs[i],t=tier(d.r);rv.innerHTML=`<div class="mu">${i+1} / ${rs.length}</div><div class="big" style="color:${t.c}">${t.n.toUpperCase()}</div><div id="rcard">${card(d)}</div><div class="row"><button id="rnx">${i+1<rs.length?"PRÓXIMO":"VER RESUMO"}</button><button class="alt" id="rsk">PULAR</button></div>`;
+ $("#modal").classList.add("on");if(T.indexOf(t)<=2)confetti(t.c);
+ $("#rnx").onclick=$("#rcard").onclick=()=>seq(rs,i+1);$("#rsk").onclick=()=>seq(rs,rs.length)}
 /* caixa */
 $("#open").onclick=()=>{if(S.coins<CRATE)return toast("Moedas insuficientes!");S.coins-=CRATE;save();const c=$("#crate");c.classList.add("shake");$("#open").disabled=true;
  setTimeout(()=>{c.classList.remove("shake");$("#open").disabled=false;const t=pickTier([1,5,19,75,0,0,0,0]),d=pickDemon(t);give(d);reveal(d,"A caixa abriu!")},1900)};
@@ -247,4 +258,3 @@ fetch(AREDL_API).then(r=>r.json()).then(a=>{(a.data||a).forEach(l=>{const d=D.fi
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 imgs();drawWheel();hlNew();ui();
 </script></body></html>
-
