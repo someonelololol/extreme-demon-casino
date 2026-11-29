@@ -40,6 +40,7 @@ input[type=range]{padding:0;width:min(320px,80vw)}
 .art img.ed{width:46px;height:46px;object-fit:contain;animation:none;opacity:.8}
 .rk{position:absolute;top:16px;left:6px;background:#000a;padding:1px 7px;font-weight:700;font-size:.78rem;color:var(--c);z-index:2}
 .card h4{padding:8px 10px 0;font-size:.85rem}.card small{display:block;padding:0 10px 8px;color:var(--c);font-size:.75rem}
+.card small.ch{color:var(--mu);margin-top:-4px;font-size:.68rem}
 .card.lock{filter:grayscale(1) brightness(.45)}.cnt{position:absolute;top:16px;right:6px;background:var(--c);color:#111;padding:0 6px;font-weight:700;z-index:2}
 .hb{position:absolute;top:0;left:0;right:0;height:10px;background:#000b;z-index:5}.hb i{display:block;height:100%;width:0;background:var(--ac);transition:width 5s linear}
 .grid .card{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
@@ -50,7 +51,7 @@ input[type=range]{padding:0;width:min(320px,80vw)}
 .big{font-size:1.15rem;font-weight:700;margin:8px 0;min-height:1.4em}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--bg);border:1px solid var(--tx);padding:9px 18px;z-index:99;opacity:0;transition:.3s;pointer-events:none}#toast.on{opacity:1}
 .cf{position:fixed;top:-20px;width:8px;height:12px;z-index:60;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.duo{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}.duo .card{width:190px}
+.duo{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap;align-items:flex-start}.duo>div{flex:1 1 0;max-width:190px;min-width:0}.duo .card{width:100%;margin:0}
 .rar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px;font-size:.72rem}.rar span{padding:2px 8px;border:1px solid var(--c);color:var(--c)}
 .reels{display:flex;gap:10px;justify-content:center;margin:16px}.reels span{width:80px;height:96px;border:1px solid var(--ln);display:grid;place-items:center;font-size:2.8rem;background:var(--p)}
 .reels span.spin{animation:bob .15s infinite}@keyframes bob{50%{transform:translateY(-7px)}}
@@ -76,16 +77,45 @@ input[type=range]{padding:0;width:min(320px,80vw)}
 #mgrid{display:grid;grid-template-columns:repeat(5,56px);gap:6px;justify-content:center;margin:12px auto}
 #mgrid button{width:56px;height:56px;padding:0;font-size:1.5rem}#mgrid button.ok{background:var(--tx);color:var(--bg);animation:pop .3s}
 #mgrid button.bad{background:var(--ac);border-color:var(--ac);animation:shake .4s}#mgrid button.ghost{opacity:.4}
+.sw{text-align:center}.stage{position:relative;min-height:400px;display:grid;place-items:center;overflow:visible}
+.rays{position:absolute;width:560px;height:560px;max-width:160vw;background:repeating-conic-gradient(var(--rc) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 4%,transparent 66%);mask:radial-gradient(circle,#000 4%,transparent 66%);opacity:0;animation:rin .5s var(--t) forwards,rspin 9s linear var(--t) infinite}
+@keyframes rin{to{opacity:.5}}@keyframes rspin{to{transform:rotate(360deg)}}
+.chest{position:absolute;font-size:5.5rem;filter:drop-shadow(0 0 var(--g) var(--rc));animation:cshake var(--t) ease-in forwards}
+@keyframes cshake{0%{transform:scale(.6);opacity:0}8%{transform:scale(1);opacity:1}20%{transform:rotate(-9deg) scale(1.05)}35%{transform:rotate(9deg) scale(1.12)}50%{transform:rotate(-11deg) scale(1.2)}65%{transform:rotate(11deg) scale(1.28)}82%{transform:rotate(0) scale(1.45)}94%{transform:scale(1.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:70;animation:fl .55s var(--t)}@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+.cardwrap{position:relative;width:min(240px,70vw);opacity:0;transform:scale(.2) translateY(70px);animation:cin .65s cubic-bezier(.2,1.5,.4,1) var(--t) forwards}
+.cardwrap .card{margin:0}@keyframes cin{to{opacity:1;transform:none}}
+.bn{opacity:0;animation:bnin .5s ease calc(var(--t) + .3s) forwards}@keyframes bnin{from{transform:translateY(10px)}to{opacity:1;transform:none}}
+#twrow{display:flex;gap:10px;justify-content:center;margin:14px}#twrow button{width:76px;height:96px;font-size:2rem;padding:0}#twrow button.bad{background:var(--ac);border-color:var(--ac);animation:shake .4s}
+.floors{display:flex;gap:4px;justify-content:center;margin:12px}.floors i{width:26px;height:10px;border:1px solid var(--ln);transition:.3s}.floors i.f{background:var(--ac);border-color:var(--ac)}
+.track{position:relative;height:38px;border:1px solid var(--ln);margin:18px auto;width:min(420px,88%);background:linear-gradient(90deg,transparent 40%,#ff4a1c33 40% 45%,#ff4a1c88 45% 48%,#ffd34d 48% 52%,#ff4a1c88 52% 55%,#ff4a1c33 55% 60%,transparent 60%)}
+#fpcur{position:absolute;top:-5px;bottom:-5px;left:0;width:4px;background:var(--tx);transform:translateX(-2px)}
+#aboutill{display:none}body.ill #aboutill{display:block}body.ill #aboutmain{display:none}
+body.ill{--bg:#080304;--p:#120707;--p2:#1b0a09;--tx:#f3e4dc;--mu:#a98a80;--ac:#ff4a1c;--ln:#3b1612;font-family:Georgia,"Times New Roman",serif}
+body.ill::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 50% 115%,#ff4a1c2e,transparent 62%),repeating-linear-gradient(0deg,#0000 0 3px,#00000040 3px 4px);animation:ember 5s ease-in-out infinite alternate}
+@keyframes ember{to{opacity:.6}}
+body.ill header,body.ill main,body.ill footer{position:relative;z-index:1}
+body.ill .panel{border:3px double var(--ln)}body.ill .card{border-width:2px;border-radius:0}body.ill button{border-radius:0;letter-spacing:1px;text-transform:uppercase;font-size:.82rem}
+body.ill h2{letter-spacing:4px;color:var(--ac)}body.ill .logo span{letter-spacing:4px;animation:gl 4s infinite}
+@keyframes gl{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translateX(-3px);text-shadow:3px 0 #0ff,-3px 0 #f0f}95%{transform:translateX(3px);text-shadow:-3px 0 #0ff,3px 0 #f0f}}
+.hand{min-height:56px;margin:6px 0}.hand small{color:var(--mu);margin-left:8px}
+.pc{display:inline-block;min-width:46px;padding:9px 6px;border:1px solid var(--tx);margin:3px;background:var(--p2);font-weight:700;animation:pop .35s}.pc.rd{color:#ff6b6b}.pc.bk{opacity:.5}
+#ebw{width:110px;height:110px;border-radius:50%;margin:14px auto;display:grid;place-items:center;font-size:2.4rem;font-weight:700;border:3px solid var(--tx);transition:.2s}#ebw.r{background:#b00020}#ebw.k{background:#111}#ebw.g{background:#0a7a3a}
+.grid .card{content-visibility:auto;contain-intrinsic-size:auto 175px}
+.hrow{display:flex;gap:8px;align-items:center;justify-content:space-between;border:1px solid var(--ln);padding:8px 10px;margin:4px auto;max-width:460px;cursor:pointer;transition:.2s;text-align:left;font-size:.85rem}.hrow:hover{border-color:var(--tx)}.hrow.sel{border-color:var(--ac);background:var(--p2)}.hrow small{color:var(--mu)}
+.ln{position:relative;height:34px;border-bottom:1px dashed var(--ln);margin:2px auto;max-width:460px}.ln b{position:absolute;left:0;top:8px;font-size:.75rem;color:var(--mu)}
+.hs{position:absolute;top:3px;left:4%;font-size:1.4rem;transform:scaleX(-1)}.ln::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(0deg,var(--tx) 0 4px,transparent 4px 8px);opacity:.7}
+#htrack{margin:12px 0}
 .sec{grid-column:1/-1;text-align:left;color:var(--mu);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;margin-top:6px}
 footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
 </style></head><body>
 <div class="bgsq" id="bg"></div>
 <header>
- <div class="logo"><img class="ed" data-ed alt="Extreme Demon"><span>Extreme Demon Casino</span></div>
- <div class="stats"><div class="chip">moedas <b id="coins">0</b></div><div class="chip">giros grátis <b id="free">0</b></div><div class="chip">coleção <b id="own">0</b>/<span id="tot"></span></div><button class="alt" id="bonus">+ moedas</button></div>
+ <div class="logo"><img class="ed" data-ed alt="Extreme Demon"><span id="ttl">Extreme Demon Casino</span></div>
+ <div class="stats"><div class="chip">moedas <b id="coins">0</b></div><div class="chip">giros grátis <b id="free">0</b></div><div class="chip">coleção <b id="own">0</b>/<span id="tot"></span></div><button class="alt" id="bonus">+ moedas</button><button class="alt" id="modebtn">Impossible List →</button><button class="alt" id="mutebtn">Som: on</button></div>
 </header>
 <main>
-<div class="chip" style="text-align:center;margin:4px 0;border-radius:12px">⚠️ Jogo de brincadeira: só moedas falsas, nenhum dinheiro real. Ranking baseado na AREDL (rank 1 a 950).</div>
+<div class="chip" style="text-align:center;margin:4px 0;border-radius:12px">⚠️ Só moedas falsas. Não aposte em casas de apostas reais.</div>
 <nav id="nav"></nav>
 
 <section class="panel on" id="p-roleta"><h2>Roleta de Demons</h2><p class="mu">Custa <b id="rc"></b> moedas por giro. Escolha quantos giros fazer de uma vez: as cartas aparecem uma por vez e você clica para avançar. Você tem 4 giros grátis para começar!</p>
@@ -106,7 +136,8 @@ footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
 <section class="panel" id="p-up"><h2>Upgrade Arriscado</h2><p class="mu">Aposte um demon seu: 35% de chance de virar um mais difícil. Se perder, ele some!</p>
  <div class="row"><select id="upsel"></select><button id="upgo">ARRISCAR</button></div><div id="upinfo" class="mu"></div></section>
 
-<section class="panel" id="p-col"><h2>Coleção</h2><p class="mu"><b>Segure</b> o dedo/mouse por 5 segundos em cima de um demon seu para vender <b>uma</b> cópia dele.</p><div class="grid" id="grid"></div></section>
+<section class="panel" id="p-col"><h2>Coleção</h2><p class="mu"><b>Segure</b> o dedo/mouse por 5 segundos em cima de um demon seu para vender <b>uma</b> cópia dele.</p><div class="row"><button class="alt" id="sdn">Vender todas duplicadas (normais)</button><button class="alt" id="sdm">Vender todas duplicadas (mutadas)</button></div>
+<div class="grid" id="grid"></div></section>
 
 <section class="panel" id="p-slot"><h2>Slot Machine</h2><p class="mu">Três símbolos iguais pagam muito; dois iguais devolvem a aposta. Tabela: 💀 x5 · 🔥 x8 · ⭐ x12 · 7️⃣ x25 · 💎 x50 · 😈 x100.</p>
  <div class="reels"><span id="r0">😈</span><span id="r1">😈</span><span id="r2">😈</span></div>
@@ -143,12 +174,43 @@ footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
  <div class="row"><input id="mbet" type="number" min="10" value="50" style="width:110px"><label class="mu">Minas: <b id="mnv">3</b> <input type="range" id="mn" min="1" max="20" value="3" style="width:140px"></label><button id="mgo">COMEÇAR</button></div><div class="qb" data-q="#mbet"></div>
  <div id="mgrid"></div><div class="row"><button id="mcash" disabled>SACAR</button></div><div class="big" id="minfo"></div></section>
 
-<section class="panel" id="p-sobre"><h2>Sobre o site</h2><div class="about">
+
+<section class="panel" id="p-torre"><h2>Torre do Impossível</h2><p class="mu">São 8 andares. Em cada um há 3 portas e uma delas é uma armadilha. Cada andar vencido sobe o multiplicador (x1,5 por andar, com a casa ficando com uma parte) e você pode sacar quando quiser. Cair na armadilha perde tudo.</p>
+ <div class="row"><input id="twbet" type="number" min="10" value="50" style="width:110px"><button id="twgo">COMEÇAR</button></div><div class="qb" data-q="#twbet"></div>
+ <div class="floors" id="twfl"></div><div id="twrow"></div><div class="row"><button id="twcash" disabled>SACAR</button></div><div class="big" id="twinfo"></div></section>
+
+<section class="panel" id="p-frame"><h2>Frame Perfect</h2><p class="mu">O cursor corre de um lado para o outro em alta velocidade. Aperte SALTAR para pará-lo o mais perto possível do centro. Frame perfect (x5), quase perfeito (x2) ou raspando (x1,2). Fora disso, você perde a aposta. A velocidade muda um pouco a cada rodada.</p>
+ <div class="track" id="fptrack"><div id="fpcur"></div></div>
+ <div class="row"><input id="fpbet" type="number" min="10" value="50" style="width:110px"><button id="fpgo">COMEÇAR</button><button id="fpjump" disabled>SALTAR</button></div><div class="qb" data-q="#fpbet"></div><div class="big" id="fpres"></div></section>
+
+<section class="panel" id="p-fusao"><h2>Fusão</h2><p class="mu">Gaste 3 cópias iguais de um demon seu para tentar forjar um demon mais difícil. 40% de chance de dar certo (a nova carta pode vir mutada). Se falhar, as 3 cópias se perdem.</p>
+ <div class="row"><select id="fusel"></select><button id="fugo">FUNDIR</button></div></section>
+
+
+<section class="panel" id="p-bj"><h2>Blackjack</h2><p class="mu">O jogo de 21 dos cassinos. Chegue o mais perto de 21 sem passar. Ás vale 1 ou 11, figuras valem 10. A banca compra até 17. Vitória paga 1 para 1, blackjack (21 com 2 cartas) paga 3 para 2, empate devolve a aposta. Você pode pedir carta, parar ou dobrar a aposta (com uma única carta extra).</p>
+ <div class="row"><input id="bjbet" type="number" min="10" value="50" style="width:110px"><button id="bjgo">DISTRIBUIR</button></div><div class="qb" data-q="#bjbet"></div>
+ <div class="mu">Banca</div><div id="bjd" class="hand"></div><div class="mu">Você</div><div id="bjp" class="hand"></div>
+ <div class="row"><button id="bjhit" disabled>PEDIR</button><button id="bjstand" class="alt" disabled>PARAR</button><button id="bjdbl" class="alt" disabled>DOBRAR</button></div><div class="big" id="bjres"></div></section>
+
+<section class="panel" id="p-euro"><h2>Roleta Europeia</h2><p class="mu">A roleta clássica de cassino, com números de 0 a 36 (um único zero). Escolha onde apostar: vermelho/preto, par/ímpar e 1–18/19–36 pagam 1 para 1; as dúzias pagam 2 para 1; um número exato paga 35 para 1. O zero perde nas apostas de cor, paridade e faixa.</p>
+ <div id="ebw">?</div>
+ <div class="row"><select id="ebt"></select><input id="ebn" type="number" min="0" max="36" value="7" style="width:80px;display:none"></div>
+ <div class="row"><input id="ebbet" type="number" min="10" value="50" style="width:110px"><button id="ebgo">GIRAR</button></div><div class="qb" data-q="#ebbet"></div><div class="big" id="ebres"></div></section>
+
+
+<section class="panel" id="p-corrida"><h2>Corrida de Cavalos</h2><p class="mu">Escolha um dos 6 cavalos e aposte. Cada corrida tem cavalos e odds novos: os favoritos pagam pouco e as zebras pagam muito. Aposta no vencedor paga a aposta vezes a odd; aposta em Top 3 paga menos, mas ganha mais vezes.</p>
+ <div id="hfield"></div><div id="htrack"></div>
+ <div class="row"><select id="htype"><option value="w">Vencedor</option><option value="p">Top 3</option></select><input id="hbet" type="number" min="10" value="50" style="width:110px"><button id="hgo">LARGADA</button></div><div class="qb" data-q="#hbet"></div><div class="big" id="hres"></div></section>
+
+<section class="panel" id="p-sobre"><h2>Sobre o site</h2><div class="about" id="aboutmain">
 <p>Isto é um joguinho de <b>apostas de mentira</b> com os Extreme Demons de Geometry Dash. Todas as moedas são falsas, nada custa dinheiro real e nada aqui pode ser sacado ou comprado.</p>
-<h3>Como funciona</h3><ul><li>Você começa com moedas e 4 giros grátis na roleta para pegar seus primeiros demons.</li><li>Os 950 demons seguem o ranking da AREDL (lista de Extreme Demons): quanto mais perto do #1, mais difícil, mais raro e mais valioso.</li><li>Raridades: Apex (1–5, 0,5%), Mítico (6–20, 2,5%), Lendário (21–45, 7%), Épico (46–80, 15%), Raro (81–105, 25%), Comum (106–125, 16%), Básico (126–170, 10%), Fácil (171–220, 8%), Legado (221–315, 6%), Antigo (316–410, 4%), Relíquia (411–620, 3%), Esquecido (621–850, 2%), Submerso (851–950, 1%).</li><li>Do 151 em diante são demons da Legacy List do Pointercrate, que não tem ordem de dificuldade definida. A ordem deles aqui é aproximada e não é a posição exata da AREDL. <b>Aviso:</b> do rank 700–710 até o 950, existe uma chance extremamente alta de os demons não terem capa (miniatura); nesses casos aparece uma arte gerada no lugar.</li></ul>
-<h3>Os jogos</h3><ul><li><b>Roleta e Caixa:</b> ganham demons. Gacha, Copos e Pacotes também.</li><li><b>Slots, Dados, Crash, Cara/Coroa, Código, Chaves e Minas:</b> apostam moedas.</li><li><b>Mais ou Menos:</b> adivinhe qual demon é mais difícil; acertos em sequência pagam mais.</li><li><b>Upgrade:</b> arrisque um demon seu por um mais difícil (35% de chance).</li></ul>
-<h3>Coleção, venda e salvamento</h3><ul><li>Na Coleção, segure o dedo ou mouse 5 segundos em um demon seu para vender uma cópia.</li><li>Seu progresso é salvo automaticamente no navegador. Se limpar os dados do site, ele some.</li></ul>
-<h3>Mutações</h3><p>Cada carta nova tem cerca de 10,7% de chance de vir <b>mutada</b>. Existem 20 mutações: as 1 a 3 pioram a carta (valor menor e raridade efetiva mais baixa); as 4 a 10 melhoram; e as 11 a 20 são as mutações da nova atualização, extremamente raras e muito mais fortes. As piores são as mais comuns e a vigésima, Fim de Tudo, é a mais rara de todas. Cartas mutadas ficam separadas na Coleção.</p><ul id="mulist"></ul><h3>Aviso</h3><p>Projeto de fã, sem ligação com RobTop, a AREDL ou o Pointercrate. Em apostas reais o dinheiro some rápido e pode viciar, aqui é só diversão.</p></div></section>
+<h3>Como funciona</h3><ul><li>Você começa com moedas e 4 giros grátis na roleta para pegar seus primeiros demons.</li><li>Os 950 demons seguem o ranking da AREDL (lista de Extreme Demons): quanto mais perto do #1, mais difícil, mais raro e mais valioso.</li><li>Dentro de cada raridade, cada demon tem a sua própria chance: os de rank mais alto (mais difíceis) são mais raros. A raridade sorteia o grupo, e a chance própria decide qual carta do grupo você leva. A chance de cada carta aparece nela; nas cartas mutadas ela é multiplicada pela chance da mutação (e as cartas normais ficam um pouco menos prováveis por causa disso).</li><li>Raridades: Apex (1–5, 0,5%), Mítico (6–20, 2,5%), Lendário (21–45, 7%), Épico (46–80, 15%), Raro (81–105, 25%), Comum (106–125, 16%), Básico (126–170, 10%), Fácil (171–220, 8%), Legado (221–315, 6%), Antigo (316–410, 4%), Relíquia (411–620, 3%), Esquecido (621–850, 2%), Submerso (851–950, 1%).</li><li>Do 151 em diante são demons da Legacy List do Pointercrate, que não tem ordem de dificuldade definida. A ordem deles aqui é aproximada e não é a posição exata da AREDL. <b>Aviso:</b> do rank 700–710 até o 950, existe uma chance extremamente alta de os demons não terem capa (miniatura); nesses casos aparece uma arte gerada no lugar.</li></ul>
+<h3>Os jogos</h3><ul><li><b>Roleta e Caixa:</b> ganham demons. Gacha, Copos e Pacotes também.</li><li><b>Slots, Dados, Crash, Corrida de Cavalos, Cara/Coroa, Código, Chaves e Minas:</b> apostam moedas.</li><li><b>Mais ou Menos:</b> adivinhe qual demon é mais difícil; acertos em sequência pagam mais.</li><li><b>Upgrade:</b> arrisque um demon seu por um mais difícil (35% de chance).</li></ul>
+<h3>Coleção, venda e salvamento</h3><ul><li>Na Coleção, segure o dedo ou mouse 5 segundos em um demon seu para vender uma cópia.</li><li>Também na Coleção há dois botões para vender todas as duplicadas (normais ou mutadas). Sempre fica 1 cópia de cada, e o botão pede uma segunda confirmação.</li><li>O jogo tem efeitos sonoros discretos, e o botão "Som" no topo liga ou desliga.</li><li>Seu progresso é salvo automaticamente no navegador. Se limpar os dados do site, ele some.</li></ul>
+<h3>Mutações</h3><p>Cada carta nova tem cerca de 10,7% de chance de vir <b>mutada</b>. Existem 20 mutações: as 1 a 3 pioram a carta (valor menor e raridade efetiva mais baixa); as 4 a 10 melhoram; e as 11 a 20 são as mutações da nova atualização, extremamente raras e muito mais fortes. As piores são as mais comuns e a vigésima, Fim de Tudo, é a mais rara de todas. Cartas mutadas ficam separadas na Coleção.</p><ul id="mulist"></ul><h3>Aviso</h3><p>Projeto de fã, sem ligação com RobTop, a AREDL ou o Pointercrate. Em apostas reais o dinheiro some rápido e pode viciar, aqui é só diversão.</p></div><div class="about" id="aboutill"><p>Este é o <b>modo Impossible Level List</b>, uma segunda lista totalmente separada da Demonlist/AREDL. A Impossible Levels List (ILL) reúne levels considerados mais difíceis que os do topo da Demonlist, que na prática só podem ser vencidos em teoria. Aqui, assim como no modo principal, tudo é de mentira: só moedas falsas.</p>
+<h3>Como funciona</h3><ul><li>A coleção, as mutações e as raridades deste modo são separadas do modo principal. As moedas e os giros grátis são compartilhados.</li><li>São 150 levels, do rank 1 ao 150, conforme a lista da ILL (impossiblelevels.com). Nomes ofensivos foram censurados. Cada carta mostra o rank e o TPS ou o FPS que o level exige (só aparece quando o level foi feito alterando o TPS ou o FPS, e os dois nunca se misturam).</li><li>Por enquanto, todas as cartas usam a mesma imagem do ícone de demon.</li><li>As raridades seguem o rank: Singular (rank 1 a 4, 0,2%), Colapso (5 a 14, 1%), Ruptura (15 a 35, 3,8%), Fratura (36 a 65, 10%), Fissura (66 a 105, 25%) e Resíduo (106 a 150, 60%). Essa é a chance geral de cada grupo, e é mais difícil conseguir coisa boa aqui do que no modo principal. Dentro de cada grupo, a chance própria de cada level depende do TPS ou do FPS dele: quanto maior o número, mais rara e mais valiosa é a carta.</li><li>A roleta aqui custa 250 moedas por giro.</li></ul>
+<h3>Mutações deste modo</h3><ul id="illmu"></ul>
+<h3>Os jogos</h3><ul><li><b>Roleta:</b> ganha demons, com giros múltiplos.</li><li><b>Blackjack, Roleta Europeia, Corrida de Cavalos e Slots:</b> jogos de cassino que já existem na vida real, mais fáceis, para juntar moedas.</li><li><b>Torre do Impossível:</b> suba 8 andares escolhendo portas e saque antes de cair na armadilha.</li><li><b>Frame Perfect:</b> pare o cursor no centro.</li><li><b>Fusão:</b> troque 3 cópias iguais por uma chance de um demon melhor.</li></ul></div></section>
 </main>
 <footer>Fan project não oficial. Dados do ranking: AREDL/Demonlist. Imagens vêm de links externos; se algum falhar, aparece uma arte gerada.</footer>
 <div class="modal" id="modal"><div class="reveal" id="rv"></div></div><div id="toast"></div>
@@ -158,92 +220,109 @@ footer{color:var(--mu);font-size:.75rem;text-align:center;padding-bottom:30px}
 const ICON_URL="https://i.imgur.com/FkRJ4CJ.png"; // ícone de Extreme Demon (se não carregar, usa o desenho vetorial embutido)
 const THUMB=id=>`https://levelthumbs.prevter.me/thumbnail/${id}`; // miniaturas por ID do nível no GD
 const AREDL_API="https://api.aredl.net/v2/api/aredl/levels"; // tenta pegar IDs reais ao abrir o site
-const ROUL=150,CRATE=400;
+let ROUL=150;const CRATE=400;
 const NAMES="GRIEF,Artemis 13,Society,Thinking Space II,Amethyst,Flamewall,Tidal Wave,Green Bullet,ORBIT,Antarctic Lights,Nullscapes,Quanteuse processing,BOOBAWAMBA,The Bloop,Every End,Ashley Wave Trials,Silent clubstep,Ultra Paracosm,Penumbral,andromeda,KILLSTEALER,Subsuming Vortex,Anathema,Defeated Circles,Avernus,FOREST OF SPIKES,Acheron,METROPOLIS,Spectre,Menace,Abyss of Darkness,Tunnel of Despair,Kyouki,Sacrifice,Based After Based,cognitohazard,The Lightning Rod,Maniacal Chains,Slaughterhouse,Subterminal Point,KOCMOC,BEING HOME,Deimos,CHIL,zorin,Prismline,Sakupen Circles,The Salt Factory,Master of Puppets,Silentlocked,Eyes in the Water,CONVULSION,Snowbound,Firework,Through The Gates,Apocalyptic Trilogy,Pinnacle of Life,KOSETSU,BLAZEIT,Voltage,NOMAD,NervHell,Loops of Fury,Fracture,poocubed,Calibrate,MINUSdry,Deadlier Clubstep,The Hallucination,COMBUSTION,Saul Goodman,BRITNEY NO SCLEARS,Stellar Night,Gaggatrondra,Sevvend Clubstep,Edge of Destiny,Losing Your Mind,Haunted Ship,The Plunge,Solar Flare,The Catacombs,LIMBO,Codependence,Collapse,Belladonna,Mayhem,CHROMACAVE,Wavterminal,walter white,Infinite Chaos,Make Paul Dance,Operation Evolution,Damascus,Decks Dark,SARYYX NEVER CLEAR,The Yangire,Climax,ORDINARY,Sinister Silence,THE JET ENGINE,Coalescence,Midnight,Doppler,Cimmerian Shade,PSYCHOPATH,TrakineS,Between Duality,arcturus,Diabolic ClubStep,BEELINE,DreamStep,Sonic Wave Infinity,Tartarus,Waterfall,Jigsaw,Delta,Trickshot,BPATA MPAKA,Natural Disaster,The Wonder of You,Dualist,Sanctity,The Golden,frame reframe,Oblivion,Viprin UFO,NETWORK,ATOMIC CANNON Mk III,Terminal Rampancy,Verdant Landscape,Levigo,Checked Steam,Heavenly Sakupen,UNKNOWN,SPIRIT OVERCLOCK,azure blast,Shukketsu,Breakcore,idontknowwhatthisis,Critical Heat,WOBBLING MACHINE,Crystal Crusher,limbo but uwu ig idk,Graceful,paranoia,Starlit Stroll,The Paroxysm of Rage,Blood Echo,Aerial Gleam,DISCONNECT,VOID,Henken,Starlight Summit,Trueffet,adjunto adnominal,Kenos,Fragile,chrome hearts,Esfera,Silent Lunch,Destruction 19,in this,NEUTRA,ROCKBOTTOM,Dark Dimension,Swing Swing,Guideless Goobering,Hard Machine,DISSONANCE,Crackhead Circles,Time Lapse,Zodiac,Lotus Flower,Scream Machine,Goober Rage Stage,Axinie,GLUNGUS ADVENTURES,Judgement Knights,BLITZ,Widestep,Lithium,Keres,IRIS,Galeforce,Cold Sweat,Frost Spirit,Ascent,Promethean,Thinking Space,Dry Out Copyable 2,Calculator Core,Renevant,ConClusion,We Are Not The Same,Trotil,Disconnected Descent,Instinct,Sky Shredder,shimmer,Crimson Planet,DIRECTIONS,ATOMIC CANNON Mk II,Axiom Asterism,Indivine,Cognition,Neon Skyline,CORRODERE,Cosmic Cyclone,qoUEO,SARY NEVER CLEAR,Gloxinia,ta1LSD0ll,Rigel,Scrubbabingo force,Call Me Maybe,RUST,SAND SAILOR,Akashic Records,meow hard,Lucid Nightmares,RUTHLESS,Coral Cave,Launchpad Labyrinth,SUPERHATEMEWORLD,obsession,Shardscapes,Omega Interface,Amalgam,Tenkai,Sides Of My Mind,Horros,Cobwebs,Ykds1479ymdppr,Ragnarok,me when machine gang,Pandemonium (Cersia),The Art of the Blade,Descent Into Exile,Deep Bass,FARBIDI THEORY,The Rupture,Jupiter My Favourite,Silent Club,Escape Room,Kappa,no jokes,LD50,Nabil Let Go,Asterios,Bloodlust,PROTON LAUNCHER,TORN,Jesse Pinkman,Terminux,BarbarosFinaleFinale,Twilight,CITRA,Awedsy,Excruciation Chamber,Fog,Gracefully,Deimos (EndLevel),Sazerix,Congregation,Sigma,Atmos,MewneI,Aronia,untitled unmastered,Pagoda,Moving Forward,DsinK,Pootis Engage XTREME,IthacropoliX,ATOMIC CANNON,Knights of Thunder,Cicatrize,Ploink,Violet Illusions,Nhelv,Gustavo Fring,FRIDAY,Farthest Outpost,Ouroboros,CONNECT,Ourwa,XRAY,kowareta,Dump,Visible Ray,Th3Dev0n,The Yandere,Arctic Lights,Plasma Pulse Finale,Frozen Cave,WORSTBRAINMAP,Fragmented,Dust Bowl,SZYSLAK,REPENTLESS,CHROMA FINALE,Calamity,AKIRA,Hardry,EGO KILLING,RAM,Spectrum Cyclone,FusionDynamix,nevermore,Kjdf8314jlfssf,CRIDIUM,Fever Dream,Aquatic Auroras,Storming Summit,Shutdown,Requiem,ConTroller,Mirrored Calamity,Obscura,Sparkling,Eternal Moment,RANDOM ACCESS MEMORY,Beyond Hell,Omega,Gamma,Dance of the Violins,network (VanDerVals),Power Grid,Spacial Rend,Hyper Paracosm,of Ambrosia,Collect All Pets,the wiener,Dedohexdragon,Ryft,Cybernetic Crescent,Wasureta,Macabre,Edge of the World,Sink,Golden Club,Molten Core,Loochiverse,ELLIPSISM,LUMINA,Sonic Wave Rebirth,Sonic Wave,Infinite Iniquity,Molten Gear,Shmarley Ville,GONER,Sephiroth,Necromancer,Iris of a Puppeteer,Yatagarasu,Rage,X0,Edge of the Blade,Silentium Clavas,The Hell Nutz,Cersia Difficult,xo,Generic Wave,Titan Complex,Nunri,Icotact,Quantum Theory,memories,rosedynamix,BRKMGB8GJCZ,Cersia Madness,MISFIRE,Kuzureta,Erebus,Delebit Oblivio,Retention Rush,The Reaper,Nightshade,Sunset Sandstorm,Altered Ascent,reeses potentially,Dark Flare,Chromatic Haze,Ddiamond,DubKore X,Celestial Force,Tapwreck,RELENTLESS,ameliorate,Devil Vortex,Timor,super probably level,WOW,ConFusion,Framework,Catalyze,Raisins,Dreams,Lucid Chaos,Stygian Machinery,Paroxysm,Freedom08,Jamboree,Photovoltaic II,The Moon Below,Lateral Myst,Friday Vortex,IMAPHONE,Apollo 11,inanimate INSANITY,Bitcrusher,Digital Descent,Stalemate Redux,TheCinnyBun,Cadrega City,ZAPHKIEL,Factory Realm X,Springtime,Dole Damos,RGB,Delta Interface,Killbot,Omicron,Tempered Steel,vaenstep,Step To Hell,Auroral Darkness,Solarion,Demonicat,Black Flag,Fabrication,Ethereal Artifice,Artificial Ascent,Effect II,Quantum Dynamix,Future Chaos,Luxtra,Occult Outcry,Aesthetic,Yuh,Polygonal Paradox,Missing Benefits,Mind Control,Night Rider,The Hell Field,Quantum Processing,lodin da fish washer,BBBBBBBBBBBBBBBBBBBB,The Hell Zone,Belloq,Glowy,Crystal,Boogie,Quaoar,Rate Demon,Void Wave,Bausha Vortex,Spectrum Rave,Never Beat It,Balengu Vortex,Bass Cave,distraught,Sinister Incision,Static Ignition,Berserk,Black Blizzard,Auditory Breaker,Ziroikabi,Pandemonium (Yakimaru),SECTOR 19,Hatred,Furious Flames,The Hell Inferno,ErebuS (Platnuu),Cadrega Mode,Hyper Paradox,CHROMA II,BuTiTi III,Ziroikapi,DMG CTRL,Surge of Memories,Carcano,Astral Divinity,Surge of the Shield,2 1 1,Dolos,Glitched Memories,Audio Expulsion,MONSTROSITY,Anoxysm,SubSonic,ikaros,Mujigae,Betrayal of Destiny,Shock Therapy,i hate you,SINGULARITY,Breakout Redux,The Hell World,Low Death,Athanatos,Anahita,Adrenaline,Galactic Shift,SPEEDRUN,Kinetic Bypass,Shock Breaker,Endless Dream,Infernal Abyss,Fabricated Thoughts,RASH,Ithacropolis,OPSM1,Disentombed,TeaM Z,MadMansion,Mystic,SHATTER,The Hell Origin,DARKENED,Advanced AirStream,EnvY,Carnage Mode,Removed Submission,Asmodeus,Tenth Circle,Fusion Z,Untitled,Falcon16,Alpha Baa X,VendetTa,Dimension Breaker,Phobos,Shibui,Sakupen Hell,Dimensional Breaking,Ancestral Calamity,Silentium Gradas,Blade of Justice,Libertas,Betrayal of Fate,Biohazard,Artifice,Epsilon,Atmosphere,Bloodbath,Monstercat,Glacial Torrent,ElectroLux,Molten Mercury,Under lavaland,Hateful Reflection,Ecstasy,ATMarbl,Azure Fiesta,The Hell Bird,Down Bass,Idols,Just DANCE,Inflective,Conical Depression,phosphorescent,Prismatic Haze,Tempest Tornado,Aurora,Arctic Arena,Artificial Ideology,A Bizarre Phantasm,The Hell Factory,Annihilation Nation,Mirage,Sigma Interface,Extinction,Esencia,WaveBreaker,Penultimate Phase,aftermath,INNARDS,GridLocked,Plasma Pulse III,Novalis,Maybe Possibly Thing,N0,The Hell Dignity,Triple Six,Niflheim,PanaSonic,A2Marbl,limitless,The Antimatter,Marathon,Audio Extraction,Elite Z Rebirth,Twisted Tranquility,Unearthed,Breakout,Grill Kill,Concaved Memories,Elliptic Curve,Heat Wave,Heartbeat,Deception Dive,Skrrah,The Flawless,Fexty,Digital Disarray,NecropoliX,Retention,CholeriX,Alcatraz,Insaction,Killerzone,Artificial Dream,Glide,Red World Rebirth,Violently X,Incipient,Cromulent,Exotic Energy,Volume,AcropoliX,Matilda the Machine,SUBVERSIVE,Tech Manifestation,CYCLONE,The Lost Existence,UltraSans,Raindance,Duelo Maestro,Polish Alphabet,Pumped Up Kicks,Zettabyte,Sky tech,Uprise,Awakening Horus,Gammaray,Allegiance,night party,Instant Execution,HyperSonic,Cataclysm,Cosmorush 21,Underground,Falling Up,8o X,Penombre,Grimoire Heart,Dark Rivalry,Frizzantino Vibes,Electrosonic,Cosmic Calamity,Excessive Compliment,Superstrike,Doop,Torrential Storm,Arcadelocked,Es Dilar Nos,The Ultimate Phase,Destruction of God,AAAAAAAAAAAAAAAAAAAA,Photovoltaic,After Catabath,Final Epilogue,Astronomical Alchemy,Dark RainBow Rebirth,ICE Carbon Diablo X,Hydraulic Overdrive,NecroDynamix,Galaxy Breaker,Kurumi City,Galatic Fragility,New Supersonic,Creeper Force,Abandoned Kingdom,Future Circles,Quest For Perfection,Cyber Chaos,Temple of Destiny,Clubstep Reborn,Spectral Tentation,Crimson Clutter,Demonic Bass,Asymmetry,Rewind,Plasma Pulse II,Elements X,Wander of Thought,Hate War,The Secret Box,Lunatic Doom Machine,Valor,Night Terrors,Hyperio Technia,Subterranean Animism,Pursuit,Ultraviolet,Wolfstep,Light Years,Geminorum,X Adventure,Sparklic Ocean,DeltaNova,Necropolis,The JanuS Miracle,Catastrophic,Sadism,DoomsDay,lezicuv,Entwined Room,milo,RASH (#711),Ancestral Calamity (#712),fire emoji,ErebuS (Platnuu) (#714),ruber cash 22,Dimensional Breaking (#716),Sleeptalk,SUPERMAYOHATECLUB,kuiper belt,Athanatos (#720),Shock Breaker (#721),Loose Screws,Carnage Mode (#723),Gentlemens Clique (Solo),Wild Rose,miss you,New Record,project girlboss,Fabricated Thoughts (#729),reset your mind,Curie,Screaming,Eleos,Sunk,xuser morelike user,devoid,Twilight Coexistence,Removed Submission (#738),Cryothorn Hell,Mystic (#740),Tunnel,Lunacide,MANIC,Phobos (#744),WcropoliX,TeaM Z (#746),dance (Solo),font by robtop,Infernal Abyss (#749),Masterpiece,The Old Trail,Sapphire Angel,Stereo Smasher,WOBBLING MACHINE (2P),hot rod,Based Gang (Solo),MadMansion (#757),Disastrous DanceOff,Turbulent Valley,S3NT1M3NT,Summer Sky,EnvY (#762),Abandoned Planet,The Hell Origin (#764),Bang Gang (Solo),OneAttempt,RAWSTAR,Microsoft DriveThru,DARKENED (#769),Coolie Mazie Paloozi,INCODE,FusionDynamix (#772),Poltergeist Reborn,Falcon16 (#774),VendetTa (#775),Blade of Justice (#776),Nautilus,Paranoid Android,Vertigo (notLevo),AUTONOMICA,Dimension Breaker (#781),Freedom19,Masochism,Absolute Solver,Ruler of Everything,Vivacious,Asmodeus (#787),THE PRINCE,Showdown (clncrvl),Silentium Gradas (#790),Hands That Feed,frostburn,Shibui (#793),Intrusive ID,EXPLICIT,overlook,Infinite Inversion,Sakupen Hell (#798),Zinhwa,wrong out there,Delicious Dogs,Artifice (#802),Universe on fire,unsaved changes,Alpha Baa X (#805),ACHROMATISM,Betrayal of Fate (#807),So Wrong To Life,Last Stop,Iniquity,Chromatic,NANDMASTER,Advent Aurora,Revelations,help,Hateful Reflection (#816),Unveil,Radiant Activation,Tenth Circle (#819),Triadic Trials,SANTA FE,Fusion Z (#822),dnc,phosphorescent (#824),Revolution 1993,STRAIN,Carcano (#827),D4RK,Vortex of Time,Anahita (#830),The Hell Bird (#831),Epsilon (#832),Atmosphere (#833),Supercharged,Carbon Fiber,OPSM1 (#836),Molten Mercury (#837),Aura (Kalsa),Le Midd Mapperoonies,Titanic Thunderstorm,Monstercat (#841),Biohazard (ARTu),100HEX,Astrophobia,Advanced AirStream (#845),Omorfia,Fellow Phobia,Game Over,Project Nexus,L0L K3K,DEOGEN,GewErbiX,Europa,THE J,Glacial Torrent (#855),MOTOR MOGOK,Up and Down,DeathWheel,Begin,water demon,Untitled (#861),Sysmique Locked,Flip Flop,Inside,Incandescent,moment,Azurite (royen),maddening,Ecstasy (SleyGD),HELIX (GoldSource),Tempest Tornado (#871),gravity,Bloodbath (#873),Helix (LEOPUS),Eon,OUTPUT SPRING,OOPZ,Idols (#878),Pale Machine,Siniristi,Azure Fiesta (#881),Motorbreath,Quaoar (ViPriN),APEX,Doppler (2P),ATMarbl (#886),The Hell Factory (#887),Remember,A Berry,Blue Suns Zenith,Crystal Crusher (2P),Come Home,Le Fishe,Down Bass (#894),UnConTrolled,PROTOFLICKER,cave of heart,Grind District,Blueprint,Putrefaction,OUCH,ECSTASY (Filqh),angel,Barbaros Finale,Dyad,i just wish i could,Prismatic Haze (#907),Sakupen Joy,SLAM,Gang Plank Hell,Core At Once,Heavens Door,A Bizarre Phantasm (#913),limitless (#914),NeRUaL,Junk Realm,Artificial Ideology (#917),Auroral Valhalla,MANIAC,SUPERCONDUCTOR,Want Me,corrupted volume,Thorny Path,Conical Depression (#924),Marathon (weoweoteo),PERFORATION,Goldcrest Palace,Triple Six (#928),Hypnotic Tide,Aurora (TheKris),Distortion,EKO,Stressed Out,Inflective (#934),Lit Path,Wayback Array,One5Seven,Zurb,EVENT HORIZON,SL8O,Dream City,time dilation,Cromulent (#943),Cluttered Confusion,Tron,Frozen,Callisto,FLOAT,Electric Forest,Floating Maze".split(",");
 const KNOWN={1:149992717,2:148598469,3:127323087,4:119544028,5:119550490,6:126242564,7:86407629,8:142896409,9:133175713,10:144988390};
-const D=NAMES.map((n,i)=>({r:i+1,n,id:KNOWN[i+1]||null}));
-const T=[{k:"A",n:"Apex",max:5,w:.5,c:"#ffd34d"},{k:"M",n:"Mítico",max:20,w:2.5,c:"#ff4d6d"},{k:"L",n:"Lendário",max:45,w:7,c:"#ff9f1c"},{k:"E",n:"Épico",max:80,w:15,c:"#b05cff"},{k:"R",n:"Raro",max:105,w:25,c:"#3ea6ff"},{k:"C",n:"Comum",max:125,w:16,c:"#7fe08a"},{k:"B",n:"Básico",max:170,w:10,c:"#4dd8d0"},{k:"F",n:"Fácil",max:220,w:8,c:"#c9c9c9"},{k:"G",n:"Legado",max:315,w:6,c:"#c9b38a"},{k:"H",n:"Antigo",max:410,w:4,c:"#9a8878"},{k:"I",n:"Relíquia",max:620,w:3,c:"#6f8a8a"},{k:"J",n:"Esquecido",max:850,w:2,c:"#5c6b7a"},{k:"K",n:"Submerso",max:950,w:1,c:"#4a5560"}];
+let D=NAMES.map((n,i)=>({r:i+1,n,id:KNOWN[i+1]||null}));
+let T=[{k:"A",n:"Apex",max:5,w:.5,c:"#ffd34d"},{k:"M",n:"Mítico",max:20,w:2.5,c:"#ff4d6d"},{k:"L",n:"Lendário",max:45,w:7,c:"#ff9f1c"},{k:"E",n:"Épico",max:80,w:15,c:"#b05cff"},{k:"R",n:"Raro",max:105,w:25,c:"#3ea6ff"},{k:"C",n:"Comum",max:125,w:16,c:"#7fe08a"},{k:"B",n:"Básico",max:170,w:10,c:"#4dd8d0"},{k:"F",n:"Fácil",max:220,w:8,c:"#c9c9c9"},{k:"G",n:"Legado",max:315,w:6,c:"#c9b38a"},{k:"H",n:"Antigo",max:410,w:4,c:"#9a8878"},{k:"I",n:"Relíquia",max:620,w:3,c:"#6f8a8a"},{k:"J",n:"Esquecido",max:850,w:2,c:"#5c6b7a"},{k:"K",n:"Submerso",max:950,w:1,c:"#4a5560"}];
 T.forEach((t,i)=>t.min=i?T[i-1].max+1:1);
-const tier=r=>T.find(t=>r<=t.max), val=r=>Math.round(2500/Math.pow(r,.7));
+let VK=2500,VP=.7,VALS=null;const tier=r=>T.find(t=>r<=t.max), val=r=>{if(!VALS){VALS=[];const seen=new Set();for(let k=1;k<=D.length;k++){const d=D[k-1];let v=Math.round(VK*Math.pow(k,-VP)*(d&&d.f?Math.pow(d.f/700,.2):1)*100)/100;while(seen.has(v))v=Math.round((v+.01)*100)/100;seen.add(v);VALS[k]=v}}return VALS[r]};
+const wt=r=>{const d=D[r-1];return d&&d.f?Math.pow(d.f,-.6):r*r};
 T[T.length-1].max=D.length;
-const MU=[{n:"",x:1},{n:"Corroído",x:0.5,c:"#8a6a4a",p:2.6},{n:"Rachado",x:0.7,c:"#a08070",p:2.1},{n:"Desbotado",x:0.85,c:"#9aa0a6",p:1.7},{n:"Polido",x:1.25,c:"#6fd0ff",p:1.5},{n:"Brilhante",x:1.6,c:"#7fe08a",p:1.1},{n:"Radiante",x:2.2,c:"#ffd34d",p:0.75},{n:"Cósmico",x:3.2,c:"#b05cff",p:0.45},{n:"Divino",x:5,c:"#ff9f1c",p:0.25},{n:"Abissal",x:8,c:"#ff4d6d",p:0.12},{n:"Singularidade",x:15,c:"#ff2bd6",p:0.05},{n:"Etéreo",x:20,c:"#ff7ad9",p:0.02},{n:"Celestial",x:28,c:"#7a5cff",p:0.012},{n:"Quântico",x:40,c:"#00e5ff",p:0.007},{n:"Infernal",x:60,c:"#ff3b3b",p:0.004},{n:"Primordial",x:90,c:"#f2f2f2",p:0.0022},{n:"Eterno",x:140,c:"#00ffa3",p:0.0012},{n:"Transcendente",x:220,c:"#ffe600",p:0.0006},{n:"Absoluto",x:400,c:"#ff00aa",p:0.0003},{n:"Ômega",x:800,c:"#9dff00",p:0.00012},{n:"Fim de Tudo",x:2000,c:"#ffffff",p:4e-05}];
+let MU=[{n:"",x:1},{n:"Corroído",x:0.5,c:"#8a6a4a",p:2.6},{n:"Rachado",x:0.7,c:"#a08070",p:2.1},{n:"Desbotado",x:0.85,c:"#9aa0a6",p:1.7},{n:"Polido",x:1.25,c:"#6fd0ff",p:1.5},{n:"Brilhante",x:1.6,c:"#7fe08a",p:1.1},{n:"Radiante",x:2.2,c:"#ffd34d",p:0.75},{n:"Cósmico",x:3.2,c:"#b05cff",p:0.45},{n:"Divino",x:5,c:"#ff9f1c",p:0.25},{n:"Abissal",x:8,c:"#ff4d6d",p:0.12},{n:"Singularidade",x:15,c:"#ff2bd6",p:0.05},{n:"Etéreo",x:20,c:"#ff7ad9",p:0.02},{n:"Celestial",x:28,c:"#7a5cff",p:0.012},{n:"Quântico",x:40,c:"#00e5ff",p:0.007},{n:"Infernal",x:60,c:"#ff3b3b",p:0.004},{n:"Primordial",x:90,c:"#f2f2f2",p:0.0022},{n:"Eterno",x:140,c:"#00ffa3",p:0.0012},{n:"Transcendente",x:220,c:"#ffe600",p:0.0006},{n:"Absoluto",x:400,c:"#ff00aa",p:0.0003},{n:"Ômega",x:800,c:"#9dff00",p:0.00012},{n:"Fim de Tudo",x:2000,c:"#ffffff",p:4e-05}];
 function rollMut(){let x=Math.random()*100;for(let i=1;i<MU.length;i++){if(x<MU[i].p)return i;x-=MU[i].p}return 0}
-const vv=d=>Math.round(val(d.r)*MU[d.m||0].x);
-const eff=d=>tier(Math.min(D.length,Math.max(1,Math.round(d.r/Math.pow(MU[d.m||0].x,1/.7)))));
+const vv=d=>Math.round(val(d.r)*MU[d.m||0].x*100)/100;
+const fm=x=>x.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const eff=d=>tier(Math.min(D.length,Math.max(1,Math.round(d.r/Math.pow(MU[d.m||0].x,1/VP)))));
 const FB="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M18 30L10 6l26 14zM82 30l8-24-26 14z" fill="#b3001b"/><circle cx="50" cy="55" r="38" fill="#e8173b" stroke="#600" stroke-width="4"/><path d="M26 44l22 10-22 6zM74 44L52 54l22 6z" fill="#fff" stroke="#000" stroke-width="3"/><circle cx="40" cy="55" r="4"/><circle cx="60" cy="55" r="4"/><path d="M30 78q20-14 40 0" stroke="#000" stroke-width="5" fill="none"/></svg>');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S={coins:500,free:4,own:{},bonusAt:0,streak:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem("edc")||"{}"))}catch(e){}
 S.mt=S.mt||{};
-const save=()=>{try{localStorage.setItem("edc",JSON.stringify(S))}catch(e){}ui()};
+if(!S.slots)S.slots={main:{own:S.own,mt:S.mt,pity:S.pity||0}};
+S.slots.ill=S.slots.ill||{own:{},mt:{},pity:0};S.mode="main";
+S.own=S.slots[S.mode].own;S.mt=S.slots[S.mode].mt;S.pity=S.slots[S.mode].pity||0;
+const save=()=>{S.coins=Math.round(S.coins*100)/100;S.slots[S.mode]={own:S.own,mt:S.mt,pity:S.pity||0,v:S.slots[S.mode].v};try{localStorage.setItem("edc",JSON.stringify(S,function(k,v){return(k=="own"||k=="mt")&&this===S?undefined:v}))}catch(e){}ui()};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200)};
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-function ui(){const pe=$("#pity");if(pe)pe.textContent=S.pity||0;$("#coins").textContent=S.coins.toLocaleString("pt-BR");$("#free").textContent=S.free;$("#own").textContent=new Set([...Object.keys(S.own),...Object.keys(S.mt).map(k=>k.split(":")[0])]).size;$("#tot").textContent=D.length;
+function ui(){const pe=$("#pity");if(pe)pe.textContent=S.pity||0;$("#coins").textContent=S.coins.toLocaleString("pt-BR",{maximumFractionDigits:2});$("#free").textContent=S.free;$("#own").textContent=new Set([...Object.keys(S.own),...Object.keys(S.mt).map(k=>k.split(":")[0])]).size;$("#tot").textContent=D.length;
  {const n=window.RN||1,f=Math.min(S.free,n),c=(n-f)*ROUL;$("#spin").textContent=`GIRAR x${n} (${f?f+" grátis":""}${f&&c?" + ":""}${c?c+" moedas":""})`}}
 function imgs(){$$("img[data-ed]").forEach(i=>{i.src=ICON_URL;i.onerror=()=>{i.onerror=null;i.src=FB}})}
 function card(d,o={}){const m=d.m||0,mu=MU[m],t=eff(d);return `<div class="card ${o.lock?"lock":""} ${m?"mut":""}" style="--c:${t.c};--mc:${mu.c||"#fff"}" ${o.attr||""}><div class="art ${m>=6?"shine":""}" style="--h:${(d.r*47)%360}">
- ${d.id?`<img class="th" loading="lazy" src="${THUMB(d.id)}" onerror="this.remove()">`:""}<img class="ed" src="${ICON_URL}" onerror="this.onerror=null;this.src='${FB}'" ${d.id?'style="display:none"':""}>
- ${m&&!o.hide?`<span class="mb ${m>=16?"rbw":""}">${mu.n}</span>`:""}<span class="rk">#${o.hide?"?":d.r}</span>${o.cnt>1?`<span class="cnt">x${o.cnt}</span>`:""}</div><h4>${o.hide?"???":d.n}</h4><small>${t.n} • ${vv(d)} 🪙</small></div>`}
+ ${d.id?`<img class="th" loading="lazy" decoding="async" src="${THUMB(d.id)}" onerror="this.remove()">`:""}<img class="ed" src="${ICON_URL}" onerror="this.onerror=null;this.src='${FB}'" ${d.id?'style="display:none"':""}>
+ ${m&&!o.hide?`<span class="mb ${m>=16?"rbw":""}">${mu.n}</span>`:""}<span class="rk">#${o.hide?"?":(d.o||d.r)}</span>${o.cnt>1?`<span class="cnt">x${o.cnt}</span>`:""}</div><h4>${o.hide?"???":d.n}</h4><small>${t.n} • ${fm(vv(d))} 🪙</small>${d.f&&!o.hide?`<small class="ch">${d.f.toLocaleString("pt-BR")} ${d.u}</small>`:""}${o.hide?"":`<small class="ch">chance ${fp(cpm(d))}</small>`}</div>`}
 function pickTier(w){w=w||T.map(t=>t.w);let x=Math.random()*w.reduce((a,b)=>a+b),i=0;while(x>w[i]){x-=w[i];i++}return T[i]}
-const pickDemon=t=>({...D[Math.min(rnd(t.min,t.max),D.length)-1],m:rollMut()});
+const wpick=(a,b)=>{let t=0;for(let r=a;r<=b;r++)t+=wt(r);let x=Math.random()*t;for(let r=a;r<=b;r++){x-=wt(r);if(x<=0)return r}return b};
+const cp=r=>{const t=tier(r);if(t._q===undefined){let q=0;for(let k=t.min;k<=Math.min(t.max,D.length);k++)q+=wt(k);t._q=q}return t.w*wt(r)/t._q};
+let MUT_TOT=MU.slice(1).reduce((a,m)=>a+m.p,0);
+const cpm=d=>cp(d.r)*(d.m?MU[d.m].p/100:1-MUT_TOT/100);
+const fp=x=>x>=1?x.toFixed(2)+"%":x>=.0001?+x.toPrecision(2)+"%":"1 em "+Math.round(100/x).toLocaleString("pt-BR");
+const pickDemon=t=>({...D[wpick(t.min,Math.min(t.max,D.length))-1],m:rollMut()});
 function addC(d){if(d.m){const k=d.r+":"+d.m;S.mt[k]=(S.mt[k]||0)+1}else S.own[d.r]=(S.own[d.r]||0)+1}
 function give(d){addC(d);save()}
-function confetti(c){for(let i=0;i<70;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${c};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
-function reveal(d,title){const t=eff(d);$("#rv").className="reveal";$("#rv").innerHTML=`<div class="big" style="color:${t.c}">${title||"Você ganhou!"}</div>${card(d,{})}${d.m?`<div class="big" style="color:${MU[d.m].c}">Mutação: ${MU[d.m].n}</div>`:""}<div class="big" style="color:${t.c}">${t.n.toUpperCase()}</div><button onclick="$('#modal').classList.remove('on')">OK</button>`;
- $("#modal").classList.add("on");confetti(t.c)}
+function confetti(c,q){if(!q)sfx("win");for(let i=0;i<45;i++){const e=document.createElement("i");e.className="cf";e.style.cssText=`left:${Math.random()*100}vw;background:${c};animation-delay:${Math.random()*.6}s;transform:rotate(${Math.random()*360}deg)`;document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+function intro(d,o){const rv=$("#rv"),k=eff(d),i=T.indexOf(k),dur=(i<=1?1.8:i<=3?1.4:i<=5?1.1:.8)+(d.m>=6?.4:0),c=d.m>=6?MU[d.m].c:k.c,ready=Date.now()+dur*1000+450;
+ rv.style.animation="none";rv.className="reveal";
+ rv.innerHTML=`<div class="sw" style="--rc:${c};--t:${dur}s;--g:${8+(6-Math.min(i,6))*3}px"><div class="stage"><div class="flash"></div><div class="rays"></div><div class="chest">📦</div><div class="cardwrap" id="rcard">${card(d)}</div></div>
+ <div class="bn">${o.total?`<div class="mu">${o.idx+1} / ${o.total}</div>`:""}${o.title?`<div class="mu">${o.title}</div>`:""}<div class="big" style="color:${k.c}">${k.n.toUpperCase()}</div>${d.m?`<div class="big" style="color:${MU[d.m].c}">MUTAÇÃO: ${MU[d.m].n}</div>`:""}</div>
+ <div class="row bn"><button id="rnx">${o.label||"OK"}</button>${o.skip?`<button class="alt" id="rsk">PULAR</button>`:""}</div></div>`;
+ const go=()=>{if(Date.now()>=ready)o.next()};$("#rnx").onclick=go;$("#rcard").onclick=go;if(o.skip)$("#rsk").onclick=o.skip;
+ $("#modal").classList.add("on");sfx("rumble",dur);setTimeout(()=>{sfx("burst");sfx("chime",i);if(i<=2||d.m>=6)confetti(c,1)},dur*1000)}
+function reveal(d,title){intro(d,{title,next:()=>$("#modal").classList.remove("on")})}
+function seq(rs,i){const rv=$("#rv");
+ if(i>=rs.length){const m={},dd={};rs.forEach(d=>{const k=d.r+":"+(d.m||0);m[k]=(m[k]||0)+1;dd[k]=d});const u=Object.keys(m).sort((a,b)=>dd[a].r-dd[b].r||(dd[a].m||0)-(dd[b].m||0));
+  rv.style.animation="none";rv.className="reveal wide";rv.innerHTML=`<div class="big">Resumo: ${rs.length} cartas</div><div class="grid">${u.map(k=>card(dd[k],{cnt:m[k]})).join("")}</div><div class="row"><button onclick="$('#modal').classList.remove('on')">OK</button></div>`;return}
+ intro(rs[i],{idx:i,total:rs.length,label:i+1<rs.length?"PRÓXIMO":"VER RESUMO",next:()=>seq(rs,i+1),skip:()=>seq(rs,rs.length)})}
 /* abas */
-const TABS=[["roleta","Roleta"],["caixa","Caixa"],["pacote","Pacotes"],["slot","Slots"],["gacha","Gacha"],["cod","Código"],["chaves","Chaves"],["minas","Minas"],["dado","Dados"],["crash","Crash"],["copo","Copos"],["coin","Cara/Coroa"],["hl","Mais ou Menos"],["up","Upgrade"],["col","Coleção"],["sobre","Sobre"]];
-$("#nav").innerHTML=TABS.map(([k,n],i)=>`<button class="${i?"alt":"on"}" data-t="${k}">${n}</button>`).join("");
-$("#nav").onclick=e=>{const k=e.target.dataset.t;if(!k)return;$$("#nav button").forEach(b=>b.className=b.dataset.t==k?"on":"alt");$$(".panel").forEach(p=>p.classList.toggle("on",p.id=="p-"+k));if(k=="col")grid();if(k=="up")upsel()}
+const TABS=[["roleta","Roleta"],["caixa","Caixa"],["pacote","Pacotes"],["slot","Slots"],["gacha","Gacha"],["cod","Código"],["chaves","Chaves"],["minas","Minas"],["dado","Dados"],["crash","Crash"],["corrida","Corrida"],["copo","Copos"],["coin","Cara/Coroa"],["hl","Mais ou Menos"],["up","Upgrade"],["col","Coleção"],["sobre","Sobre"]];
+const TM={main:TABS,ill:[["roleta","Roleta"],["bj","Blackjack"],["euro","Roleta Europeia"],["corrida","Corrida"],["slot","Slots"],["torre","Torre"],["frame","Frame Perfect"],["fusao","Fusão"],["col","Coleção"],["sobre","Sobre"]]};
+function buildNav(){const t=TM[S.mode||"main"];$("#nav").innerHTML=t.map(([k,n],i)=>`<button class="${i?"alt":"on"}" data-t="${k}">${n}</button>`).join("");$$(".panel").forEach(p=>p.classList.toggle("on",p.id=="p-"+t[0][0]))}
+$("#nav").onclick=e=>{const k=e.target.dataset.t;if(!k)return;$$("#nav button").forEach(b=>b.className=b.dataset.t==k?"on":"alt");$$(".panel").forEach(p=>p.classList.toggle("on",p.id=="p-"+k));if(k=="col")grid();if(k=="up")upsel();if(k=="fusao")fuSel()}
 /* roleta */
-const SEG="CRBELRFGCEMCRBHIJKAF".split("");const wc=$("#wheel"),cx=wc.getContext("2d");let rot=0,busy=false;
-function drawWheel(){const n=SEG.length,a=2*Math.PI/n;SEG.forEach((k,i)=>{const t=T.find(x=>x.k==k);cx.beginPath();cx.moveTo(250,250);cx.arc(250,250,245,i*a-Math.PI/2-a/2,(i+1)*a-Math.PI/2-a/2);cx.fillStyle=t.c;cx.fill();cx.strokeStyle="#0b0614";cx.lineWidth=4;cx.stroke();
- cx.save();cx.translate(250,250);cx.rotate(i*a);cx.fillStyle="#150a25";cx.font="bold 16px sans-serif";cx.textAlign="center";cx.fillText(t.n.toUpperCase(),0,-185);cx.restore()});
+let SEG="CRBELRFGCEMCRBHIJKAF".split("");const wc=$("#wheel"),cx=wc.getContext("2d");let rot=0,busy=false;
+function drawWheel(){cx.clearRect(0,0,500,500);const n=SEG.length,a=2*Math.PI/n;SEG.forEach((k,i)=>{const t=T.find(x=>x.k==k);cx.beginPath();cx.moveTo(250,250);cx.arc(250,250,245,i*a-Math.PI/2-a/2,(i+1)*a-Math.PI/2-a/2);cx.fillStyle=t.c;cx.fill();cx.strokeStyle="#0b0614";cx.lineWidth=4;cx.stroke();
+ cx.save();cx.translate(250,250);cx.rotate(i*a);cx.fillStyle="#150a25";cx.font=`bold ${n>16?13:16}px sans-serif`;cx.textAlign="center";cx.fillText(t.n.toUpperCase(),0,-185);cx.restore()});
  cx.beginPath();cx.arc(250,250,48,0,7);cx.fillStyle="#0b0614";cx.fill();const im=new Image();im.onload=()=>cx.drawImage(im,210,210,80,80);im.onerror=()=>{im.onerror=null;im.src=FB};im.src=ICON_URL;}
-$("#rar").innerHTML=T.map(t=>`<span style="--c:${t.c}">${t.n} ${t.w}%</span>`).join("");$("#rc").textContent=ROUL;
+function fillRar(){$("#rar").innerHTML=T.map(t=>`<span style="--c:${t.c}">${t.n} ${t.w}%</span>`).join("");$("#rc").textContent=ROUL}fillRar();
 window.RN=1;
 $("#rsel").innerHTML=[1,10,50,100,500].map(n=>`<button class="alt sm${n==1?" on":""}" data-n="${n}">x${n}</button>`).join("");
 $("#rsel").onclick=e=>{const b=e.target.closest("[data-n]");if(!b||busy)return;window.RN=+b.dataset.n;$$("#rsel button").forEach(x=>x.classList.toggle("on",x==b));ui()};
 $("#spin").onclick=()=>{if(busy)return;const n=window.RN,f=Math.min(S.free,n),c=(n-f)*ROUL;if(S.coins<c)return toast("Moedas insuficientes! Use '+ moedas' ou venda demons.");S.free-=f;S.coins-=c;
- const rs=[];for(let k=0;k<n;k++)rs.push(pickDemon(pickTier()));rs.forEach(addC);save();busy=true;$("#spin").disabled=true;
+ const rs=[];for(let k=0;k<n;k++)rs.push(pickDemon(pickTier()));rs.forEach(addC);save();sfx("spin");busy=true;$("#spin").disabled=true;
  const t=tier(rs[0].r),idx=SEG.map((k,i)=>k==t.k?i:-1).filter(i=>i>=0),i=idx[rnd(0,idx.length-1)],a=360/SEG.length;
  rot+=360*6+(360-(rot%360))-i*a+rnd(-10,10);wc.style.transform=`rotate(${rot}deg)`;
  setTimeout(()=>{busy=false;$("#spin").disabled=false;n==1?reveal(rs[0]):seq(rs,0)},5400)};
-function seq(rs,i){const rv=$("#rv");rv.style.animation="none";void rv.offsetWidth;rv.style.animation="";rv.className="reveal";
- if(i>=rs.length){const m={},dd={};rs.forEach(d=>{const k=d.r+":"+(d.m||0);m[k]=(m[k]||0)+1;dd[k]=d});const u=Object.keys(m).sort((a,b)=>dd[a].r-dd[b].r||(dd[a].m||0)-(dd[b].m||0));rv.className="reveal wide";
-  rv.innerHTML=`<div class="big">Resumo: ${rs.length} giros</div><div class="grid">${u.map(k=>card(dd[k],{cnt:m[k]})).join("")}</div><div class="row"><button onclick="$('#modal').classList.remove('on')">OK</button></div>`;return}
- const d=rs[i],t=eff(d);rv.innerHTML=`<div class="mu">${i+1} / ${rs.length}</div><div class="big" style="color:${t.c}">${t.n.toUpperCase()}</div>${d.m?`<div class="big" style="color:${MU[d.m].c}">MUTAÇÃO: ${MU[d.m].n}</div>`:""}<div id="rcard">${card(d)}</div><div class="row"><button id="rnx">${i+1<rs.length?"PRÓXIMO":"VER RESUMO"}</button><button class="alt" id="rsk">PULAR</button></div>`;
- $("#modal").classList.add("on");if(T.indexOf(t)<=2)confetti(t.c);if(d.m>=6)confetti(MU[d.m].c);
- $("#rnx").onclick=$("#rcard").onclick=()=>seq(rs,i+1);$("#rsk").onclick=()=>seq(rs,rs.length)}
 /* caixa */
 $("#open").onclick=()=>{if(S.coins<CRATE)return toast("Moedas insuficientes!");S.coins-=CRATE;save();const c=$("#crate");c.classList.add("shake");$("#open").disabled=true;
  setTimeout(()=>{c.classList.remove("shake");$("#open").disabled=false;const t=pickTier([1,5,19,75,0,0,0,0]),d=pickDemon(t);give(d);reveal(d,"A caixa abriu!")},1900)};
 /* cara ou coroa */
 $$("[data-s]").forEach(b=>b.onclick=()=>{const v=Math.floor(+$("#bet").value);if(!(v>=10))return toast("Aposta mínima: 10");if(v>S.coins)return toast("Moedas insuficientes!");S.coins-=v;save();
  const win=Math.random()<.42,c=$("#cn");c.classList.remove("flip");void c.offsetWidth;c.classList.add("flip");
- setTimeout(()=>{if(win){S.coins+=v*2;confetti("#ffd34d")}save();$("#cres").textContent=win?`🎉 Ganhou +${v} 🪙`:`💀 Perdeu ${v} 🪙`},1200)});
+ setTimeout(()=>{if(win){S.coins+=v*2;confetti("#ffd34d")}else sfx("lose");save();$("#cres").textContent=win?`🎉 Ganhou +${v} 🪙`:`💀 Perdeu ${v} 🪙`},1200)});
 /* mais ou menos */
 let A,B;function hlNew(){A=B||D[rnd(0,D.length-1)];do B=D[rnd(0,D.length-1)];while(B.r==A.r||Math.abs(B.r-A.r)>40);$("#hlA").innerHTML=card(A);$("#hlB").innerHTML=card(B,{hide:true})}
 function hl(hard){const ok=hard?B.r<A.r:B.r>A.r;$("#hlB").innerHTML=card(B);if(ok){S.streak++;const g=20*S.streak;S.coins+=g;$("#hres").textContent=`✅ Acertou! +${g} 🪙 • Sequência: ${S.streak}`}else{S.streak=0;$("#hres").textContent="❌ Errou! Sequência zerada."}save();$("#hard").disabled=$("#easy").disabled=true;setTimeout(()=>{$("#hard").disabled=$("#easy").disabled=false;hlNew()},1500)}
 $("#hard").onclick=()=>hl(1);$("#easy").onclick=()=>hl(0);
 /* upgrade */
-function upsel(){const o=Object.keys(S.own).map(Number).sort((a,b)=>b-a);$("#upsel").innerHTML=o.length?o.map(r=>`<option value="${r}">#${r} ${D[r-1].n} (x${S.own[r]})</option>`).join(""):"<option value=''>Você não tem demons</option>";}
+function upsel(){const o=Object.keys(S.own).map(Number).sort((a,b)=>b-a);$("#upsel").innerHTML=o.length?o.map(r=>`<option value="${r}">#${D[r-1].o||r} ${D[r-1].n} (x${S.own[r]})</option>`).join(""):"<option value=''>Você não tem demons</option>";}
 $("#upgo").onclick=()=>{const r=+$("#upsel").value;if(!r||r==1)return toast(r==1?"O #1 já é o topo!":"Escolha um demon");S.own[r]--;if(!S.own[r])delete S.own[r];
- if(Math.random()<.35){const nr=Math.max(1,rnd(Math.max(1,Math.floor(r*.45)),r-1)),d=D[nr-1];give(d);reveal(d,"UPGRADE DEU CERTO!")}else{toast("💥 O demon foi destruído!");save()}upsel()};
+ if(Math.random()<.35){const nr=Math.max(1,wpick(Math.max(1,Math.floor(r*.45)),r-1)),d=D[nr-1];give(d);reveal(d,"UPGRADE DEU CERTO!")}else{toast("💥 O demon foi destruído!");save()}upsel()};
 /* coleção */
-function grid(){const ks=Object.keys(S.mt).sort((a,b)=>+a.split(":")[0]-+b.split(":")[0]||+b.split(":")[1]-+a.split(":")[1]);
+function grid(){if(!$("#p-col").classList.contains("on"))return;gridRender()}
+function gridRender(){const ks=Object.keys(S.mt).sort((a,b)=>{const ra=+a.split(":")[0],rb=+b.split(":")[0];return (D[ra-1].o||ra)-(D[rb-1].o||rb)||+b.split(":")[1]-+a.split(":")[1]});
  const mh=ks.length?`<div class="sec">Mutações (segure 5s para vender)</div>`+ks.map(k=>{const [r,m]=k.split(":").map(Number);return card({...D[r-1],m},{cnt:S.mt[k],attr:`data-k="${k}"`})}).join("")+`<div class="sec">Coleção base</div>`:"";
- $("#grid").innerHTML=mh+D.map(d=>card(d,{lock:!S.own[d.r],hide:!S.own[d.r],cnt:S.own[d.r],attr:`data-r="${d.r}"`})).join("")}
+ $("#grid").innerHTML=mh+(D[0].o?[...D].sort((a,b)=>a.o-b.o):D).map(d=>card(d,{lock:!S.own[d.r],hide:!S.own[d.r],cnt:S.own[d.r],attr:`data-r="${d.r}"`})).join("")}
 let hold=null;const stop=()=>{if(hold){clearTimeout(hold.t);hold.bar.remove();hold=null}};
 $("#grid").addEventListener("pointerdown",e=>{const c=e.target.closest("[data-r],[data-k]");if(!c)return;const k=c.dataset.k,r=k?+k.split(":")[0]:+c.dataset.r,m=k?+k.split(":")[1]:0;
  if(k?!S.mt[k]:!S.own[r])return toast("Você ainda não tem esse demon");stop();
  const bar=document.createElement("div");bar.className="hb";bar.innerHTML="<i></i>";c.appendChild(bar);requestAnimationFrame(()=>requestAnimationFrame(()=>bar.firstChild.style.width="100%"));
- hold={c,bar,t:setTimeout(()=>{stop();const v=Math.round(val(r)*MU[m].x);if(k){if(!S.mt[k])return;S.mt[k]--;if(!S.mt[k])delete S.mt[k]}else{if(!S.own[r])return;S.own[r]--;if(!S.own[r])delete S.own[r]}S.coins+=v;save();grid();toast(`Vendido: ${D[r-1].n}${m?" ("+MU[m].n+")":""} (+${v} 🪙)`)},5000)}});
+ hold={c,bar,t:setTimeout(()=>{stop();const v=Math.round(val(r)*MU[m].x*100)/100;if(k){if(!S.mt[k])return;S.mt[k]--;if(!S.mt[k])delete S.mt[k]}else{if(!S.own[r])return;S.own[r]--;if(!S.own[r])delete S.own[r]}S.coins+=v;save();grid();toast(`Vendido: ${D[r-1].n}${m?" ("+MU[m].n+")":""} (+${fm(v)} 🪙)`)},5000)}});
 ["pointerup","pointercancel"].forEach(v=>document.addEventListener(v,stop));
 $("#grid").addEventListener("pointerout",e=>{if(hold&&!hold.c.contains(e.relatedTarget))stop()});
 $("#grid").addEventListener("contextmenu",e=>e.preventDefault());
 /* bônus */
-$("#bonus").onclick=()=>{const w=30000-(Date.now()-S.bonusAt);if(w>0)return toast(`Espere ${Math.ceil(w/1000)}s`);S.bonusAt=Date.now();S.coins+=100;save();toast("+100 moedas falsas!")};
+$("#bonus").onclick=()=>{const w=90000-(Date.now()-S.bonusAt);if(w>0)return toast(`Espere ${Math.ceil(w/1000)}s`);S.bonusAt=Date.now();S.coins+=250;save();toast("+250 moedas falsas!")};
+setInterval(()=>{const w=90000-(Date.now()-S.bonusAt),t=w>0?`+250 em ${Math.ceil(w/1000)}s`:"+250 moedas",b=$("#bonus");if(b.textContent!==t)b.textContent=t},1000);
 
 /* ===== novos jogos ===== */
 function bet(id){const v=Math.floor(+$(id).value);if(!(v>=10)){toast("Aposta mínima: 10");return 0}if(v>S.coins){toast("Moedas insuficientes!");return 0}S.coins-=v;save();return v}
@@ -253,16 +332,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b
 const SY=[["💀",30,5],["🔥",25,8],["⭐",20,12],["7️⃣",12,25],["💎",8,50],["😈",5,100]];
 const sp=()=>{let x=Math.random()*100;for(const s of SY){if(x<s[1])return s;x-=s[1]}return SY[0]};let sb=false;
 $("#sgo").onclick=()=>{if(sb)return;const v=bet("#sbet");if(!v)return;sb=true;$("#sres").textContent="";const res=[sp(),sp(),sp()];let done=0;
- [0,1,2].forEach(i=>{const el=$("#r"+i);el.classList.add("spin");const iv=setInterval(()=>el.textContent=SY[rnd(0,5)][0],70);setTimeout(()=>{clearInterval(iv);el.textContent=res[i][0];el.classList.remove("spin");if(++done==3)fin()},900+i*600)});
+ [0,1,2].forEach(i=>{const el=$("#r"+i);el.classList.add("spin");const iv=setInterval(()=>el.textContent=SY[rnd(0,5)][0],70);setTimeout(()=>{clearInterval(iv);el.textContent=res[i][0];el.classList.remove("spin");sfx("tick");if(++done==3)fin()},900+i*600)});
  function fin(){sb=false;const e=res.map(r=>r[0]);let w=0;if(e[0]==e[1]&&e[1]==e[2])w=v*res[0][2];else if(e[0]==e[1]||e[1]==e[2]||e[0]==e[2])w=v;S.coins+=w;save();
-  $("#sres").textContent=w>v?`Ganhou +${w-v}`:w==v?"Duas iguais: aposta devolvida":`Perdeu ${v}`;if(w>=v*5)confetti("#ececec")}};
+  $("#sres").textContent=w>v?`Ganhou +${w-v}`:w==v?"Duas iguais: aposta devolvida":`Perdeu ${v}`;if(w>=v*5)confetti("#ececec");else sfx(w>v?"coin":w==v?"click":"lose")}};
 /* gacha */
-function gp(){S.pity=(S.pity||0)+1;const t=S.pity>=40?pickTier([1,4,0,0,0,0,0,0]):pickTier();if(t.k=="A"||t.k=="M")S.pity=0;return t}
+function gp(){S.pity=(S.pity||0)+1;const t=S.pity>=40?pickTier([.5,4.5,0,0,0,0,0,0]):pickTier();if(t.k=="A"||t.k=="M")S.pity=0;return t}
 $$("[data-g]").forEach(b=>b.onclick=()=>{const n=+b.dataset.g,c=n==1?200:1800;if(S.coins<c)return toast("Moedas insuficientes!");S.coins-=c;const rs=[];let good=0;
  for(let i=0;i<n;i++){let t=gp();if(n==10&&i==9&&!good&&T.indexOf(t)>3)t=pickTier([0,0,0,1,0,0,0,0]);if(T.indexOf(t)<=3)good=1;rs.push(pickDemon(t))}
- rs.forEach(addC);save();rs.sort((a,b)=>a.r-b.r);
- $("#rv").className="reveal wide";$("#rv").innerHTML=`<div class="big">Resultado</div><div class="grid">${rs.map(d=>card(d)).join("")}</div><div class="row"><button onclick="$('#modal').classList.remove('on')">OK</button></div>`;
- $("#modal").classList.add("on");confetti(eff(rs[0]).c)});
+ rs.forEach(addC);save();rs.sort((a,b)=>vv(a)-vv(b));seq(rs,0)});
 /* código (mastermind) */
 const COL=T.slice(0,6),PAY=[0,12,9,6,4.5,3.5,2.5,2,1.6,1.3,1.1];let cd=null;
 $("#cdpal").innerHTML=COL.map((t,i)=>`<button data-c="${i}" style="background:${t.c}" title="${t.n}"></button>`).join("");
@@ -280,7 +357,7 @@ const dtu=()=>{$("#dtv").textContent=`Ganha se cair em ${$("#dt").value} ou meno
 $("#dgo").onclick=()=>{const bt=$("#dgo");if(bt.disabled)return;const v=bet("#dbet");if(!v)return;bt.disabled=true;const t=+$("#dt").value,r=rnd(1,100),el=$("#dn");const iv=setInterval(()=>el.textContent=rnd(1,100),50);
  setTimeout(()=>{clearInterval(iv);el.textContent=r;bt.disabled=false;if(r<=t){const w=Math.floor(v*96/t);S.coins+=w;$("#dres").textContent=`Ganhou +${w-v}`;if(w>=v*3)confetti("#ececec")}else $("#dres").textContent=`Perdeu ${v}`;save()},900)};
 /* crash */
-let cr=null;function crEnd(win){clearInterval(cr.iv);const v=cr.v,m=cr.m;if(win){const w=Math.floor(v*m);S.coins+=w;save();$("#crres").textContent=`Sacou em x${m.toFixed(2)} (+${w-v})`}else{$("#crres").textContent=`Explodiu em x${cr.cp.toFixed(2)}! Perdeu ${v}`;const e=$("#crm");e.classList.add("boom");setTimeout(()=>e.classList.remove("boom"),900)}cr=null;$("#cgo").textContent="APOSTAR"}
+let cr=null;function crEnd(win){clearInterval(cr.iv);sfx(win?"coin":"lose");const v=cr.v,m=cr.m;if(win){const w=Math.floor(v*m);S.coins+=w;save();$("#crres").textContent=`Sacou em x${m.toFixed(2)} (+${w-v})`}else{$("#crres").textContent=`Explodiu em x${cr.cp.toFixed(2)}! Perdeu ${v}`;const e=$("#crm");e.classList.add("boom");setTimeout(()=>e.classList.remove("boom"),900)}cr=null;$("#cgo").textContent="APOSTAR"}
 $("#cgo").onclick=()=>{if(cr){crEnd(true);return}const v=bet("#crbet");if(!v)return;const cp=Math.min(200,Math.max(1,.96/(1-Math.random())));cr={v,m:1,cp};$("#crres").textContent="";$("#cgo").textContent="SACAR";
  cr.iv=setInterval(()=>{cr.m*=1.012;if(cr.m>=cp){$("#crm").textContent="x"+cp.toFixed(2);crEnd(false)}else $("#crm").textContent="x"+cr.m.toFixed(2)},50)};
 /* copos */
@@ -290,8 +367,21 @@ $("#cpgo").onclick=()=>{if(cpS)return;if(S.coins<120)return toast("Moedas insufi
 cups().forEach((c,i)=>c.onclick=()=>{if(!cpS||!cpS.ok)return;const w=cpS.w;cpS.ok=false;cups().forEach((e,j)=>{e.classList.add("up");e.textContent=j==w?"😈":"·"});
  if(i==w){const d=pickDemon(pickTier([0,2,8,25,35,30,0,0]));give(d);setTimeout(()=>reveal(d,"Achou o demon!"),800)}else $("#cpres").textContent="Errou!";
  setTimeout(()=>{cpS=null;cups().forEach(e=>{e.className="cup";e.textContent="🥤"})},1800)});
-$("#mulist").innerHTML=MU.slice(1).map((m,i)=>`<li style="color:${m.c}">${i+1}. ${m.n}: valor x${m.x} • chance ${+m.p.toPrecision(2)}% por carta</li>`).join("");
+function fillMu(id){$(id).innerHTML=MU.slice(1).map((m,i)=>`<li style="color:${m.c}">${i+1}. ${m.n}: valor x${m.x} • chance ${+m.p.toPrecision(2)}% por carta</li>`).join("")}fillMu("#mulist");
 
+
+/* ===== efeitos sonoros (sintetizados, discretos) ===== */
+let AC=null,MUTE=!!S.mute;
+function au(){if(MUTE)return null;if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state=="suspended")AC.resume();return AC}
+function tone(f,d,ty,v,t0,f2){const a=au();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+(t0||0);o.type=ty||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function noise(d,v,t0,hp){const a=au();if(!a)return;const n=a.sampleRate*d|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();f.type="highpass";f.frequency.value=hp||800;s.buffer=b;g.gain.value=v||.05;s.connect(f);f.connect(g);g.connect(a.destination);s.start(a.currentTime+(t0||0))}
+const SFX={click:()=>tone(520,.04,"square",.02),tick:()=>tone(900,.03,"square",.02),coin:()=>{tone(1318,.12,"triangle",.06);tone(1760,.2,"triangle",.06,.07)},
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.2,"triangle",.07,i*.08)),lose:()=>tone(240,.4,"sawtooth",.04,0,110),hoof:()=>noise(.035,.04,0,1400),
+ burst:()=>{noise(.35,.1,0,300);tone(160,.3,"sine",.09,0,40)},rumble:d=>tone(55,d,"sawtooth",.035,0,170),
+ chime:i=>{const n=i<=1?4:i<=3?3:i<=5?2:1;for(let k=0;k<n;k++)tone(660*Math.pow(1.26,k)*(1+(6-Math.min(i,6))*.04),.22,"triangle",.06,k*.09)},
+ spin:()=>{for(let i=0;i<28;i++)tone(700+Math.random()*80,.02,"square",.016,5*(1-Math.pow(1-i/28,2.4)))}};
+const sfx=(k,a)=>{try{SFX[k](a)}catch(e){}};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("button"))sfx("click")});
 /* ===== pacote rasgado ===== */
 let pkS=null;const PKC=350;
 function pkCards(q){const rs=[];for(let i=0;i<5;i++)rs.push(pickDemon(pickTier()));
@@ -325,15 +415,112 @@ $("#mn").oninput=()=>$("#mnv").textContent=$("#mn").value;
 function mUpd(){const m=mMul(mg.k,mg.n),nx=mMul(mg.k+1,mg.n);$("#minfo").textContent=`${mg.n} minas (fator x${mFat(mg.n).toFixed(2)}) • x${m.toFixed(2)} • próximo x${nx.toFixed(2)} • sacar agora: ${Math.floor(mg.v*m)}`}
 $("#mgo").onclick=()=>{if(mg&&!mg.done)return;const v=bet("#mbet");if(!v)return;const n=+$("#mn").value,mines=new Set();while(mines.size<n)mines.add(rnd(0,24));mg={v,n,mines,k:0,done:false};
  $$("#mgrid button").forEach(b=>{b.className="";b.textContent="";b.disabled=false});$("#mn").disabled=true;$("#mcash").disabled=true;mUpd()};
-function mEnd(win){mg.done=true;const m=mMul(mg.k,mg.n);$$("#mgrid button").forEach((b,i)=>{if(!b.className){b.className="ghost";b.textContent=mg.mines.has(i)?"💀":"💎"}b.disabled=true});$("#mcash").disabled=true;$("#mn").disabled=false;
+function mEnd(win){mg.done=true;sfx(win?"coin":"lose");const m=mMul(mg.k,mg.n);$$("#mgrid button").forEach((b,i)=>{if(!b.className){b.className="ghost";b.textContent=mg.mines.has(i)?"💀":"💎"}b.disabled=true});$("#mcash").disabled=true;$("#mn").disabled=false;
  if(win){const w=Math.floor(mg.v*m);S.coins+=w;save();$("#minfo").textContent=`Sacou em x${m.toFixed(2)}: +${w-mg.v}`;if(m>=3)confetti("#ececec")}else{save();$("#minfo").textContent=`Pisou numa mina! Perdeu ${mg.v}`}}
 $("#mgrid").onclick=e=>{const b=e.target.closest("button");if(!b||!mg||mg.done||b.className)return;const i=+b.dataset.t;
- if(mg.mines.has(i)){b.className="bad";b.textContent="💀";mEnd(false)}else{b.className="ok";b.textContent="💎";mg.k++;$("#mcash").disabled=false;if(mg.k==25-mg.n)mEnd(true);else mUpd()}};
+ if(mg.mines.has(i)){b.className="bad";b.textContent="💀";mEnd(false)}else{b.className="ok";b.textContent="💎";sfx("tick");mg.k++;$("#mcash").disabled=false;if(mg.k==25-mg.n)mEnd(true);else mUpd()}};
 $("#mcash").onclick=()=>{if(mg&&!mg.done&&mg.k>0)mEnd(true)};
+
+/* ===== vender duplicadas ===== */
+function dupTotal(mut){let t=0,n=0;if(mut){for(const k in S.mt){const c=S.mt[k];if(c>1){const[r,m]=k.split(":").map(Number);t+=(c-1)*Math.round(val(r)*MU[m].x*100)/100;n+=c-1}}}else{for(const r in S.own){const c=S.own[r];if(c>1){t+=(c-1)*val(+r);n+=c-1}}}return[Math.round(t*100)/100,n]}
+const dcT={};
+[["#sdn",false],["#sdm",true]].forEach(([id,mut])=>{const b=$(id),orig=b.textContent;
+ b.onclick=()=>{const[t,n]=dupTotal(mut);if(!n)return toast("Nenhuma duplicada para vender");
+  if(dcT[id]){clearTimeout(dcT[id]);dcT[id]=0;b.textContent=orig;const o=mut?S.mt:S.own;for(const k in o)if(o[k]>1)o[k]=1;S.coins+=t;save();grid();toast(`Vendidas ${n} duplicadas (+${fm(t)} 🪙)`)}
+  else{b.textContent=`Confirmar: vender ${n} por ${fm(t)}?`;dcT[id]=setTimeout(()=>{dcT[id]=0;b.textContent=orig},4000)}}});
+
+$("#mutebtn").textContent=MUTE?"Som: off":"Som: on";
+$("#mutebtn").onclick=()=>{MUTE=!MUTE;S.mute=MUTE;$("#mutebtn").textContent=MUTE?"Som: off":"Som: on";save()};
+/* ===== corrida de cavalos ===== */
+const HN={main:["Cubo Veloz","Spike Rush","Saltador","Demon Rider","Clubstep","Wave Runner","Orbe Dourado","Portal Azul"],ill:["Frame Perfect","Sem Hit","Macrobuff","Chokepoint","Nine Circles","Mutewave","Alinhamento","Counter"]};
+let hr=null,hsel=0,hrun=false;
+function hOrder(st){const idx=[0,1,2,3,4,5],o=[];while(idx.length){const t=idx.reduce((a,i)=>a+st[i],0);let x=Math.random()*t,k=0;for(;k<idx.length-1;k++){x-=st[idx[k]];if(x<=0)break}o.push(idx.splice(k,1)[0])}return o}
+function hDraw(){$("#hfield").innerHTML=hr.n.map((n,i)=>`<div class="hrow ${i==hsel?"sel":""}" data-h="${i}"><span>${i+1}. ${n}</span><small>Vence x${hr.ow[i].toFixed(2)} • Top 3 x${hr.o3[i].toFixed(2)}</small></div>`).join("");
+ $("#htrack").innerHTML=hr.n.map((n,i)=>`<div class="ln"><b>${i+1}</b><span class="hs" id="h${i}" style="filter:hue-rotate(${i*55}deg)">🐎</span></div>`).join("")}
+function hNew(){const pool=[...HN[S.mode=="ill"?"ill":"main"]].sort(()=>Math.random()-.5).slice(0,6),st=pool.map(()=>.6+Math.random()*1.4),sum=st.reduce((a,b)=>a+b),p3=[0,0,0,0,0,0],N=2500;
+ for(let i=0;i<N;i++)hOrder(st).slice(0,3).forEach(h=>p3[h]++);
+ hr={n:pool,st,ow:st.map(x=>Math.max(1.1,+(.92/(x/sum)).toFixed(2))),o3:p3.map(c=>Math.max(1.05,+(.92/(c/N)).toFixed(2)))};hsel=0;hDraw()}
+$("#hfield").onclick=e=>{const r=e.target.closest("[data-h]");if(!r||hrun)return;hsel=+r.dataset.h;$$(".hrow").forEach((x,i)=>x.classList.toggle("sel",i==hsel))};
+function hEnd(ord,type,v){const pl=ord.indexOf(hsel)+1,win=type=="w"?pl==1:pl<=3,odds=type=="w"?hr.ow[hsel]:hr.o3[hsel],pay=win?Math.floor(v*odds*100)/100:0;S.coins+=pay;save();
+ $("#hres").textContent=`${hr.n[hsel]} chegou em ${pl}º. ${win?"Ganhou +"+fm(pay-v):"Perdeu "+v}`;if(win){if(pay>=v*3)confetti("#ff4a1c");else sfx("coin")}else sfx("lose");hrun=false;$("#hgo").disabled=false;setTimeout(hNew,2500)}
+$("#hgo").onclick=()=>{if(hrun||!hr)return;const v=bet("#hbet");if(!v)return;hrun=true;$("#hgo").disabled=true;$("#hres").textContent="Largada!";
+ const type=$("#htype").value,ord=hOrder(hr.st),T=[];ord.forEach((h,k)=>T[h]=k?T[ord[k-1]]+.15+Math.random()*.5:5+Math.random()*1.5);
+ const ph=T.map(()=>Math.random()*6),fq=T.map(()=>2+Math.random()*3),end=Math.max(...T),t0=performance.now();let lastH=0;
+ const loop=now=>{const t=(now-t0)/1000;T.forEach((Ti,i)=>{const u=Math.min(1,t/Ti);let p=u+.07*Math.sin(t*fq[i]+ph[i])*(1-u);if(u<1)p=Math.min(p,.985);p=Math.max(0,p);$("#h"+i).style.left=(4+p*84)+"%"});
+  if(t-lastH>.18){lastH=t;sfx("hoof")}if(t<end+.3)requestAnimationFrame(loop);else hEnd(ord,type,v)};requestAnimationFrame(loop)};
+/* ===== modo Impossible Level List ===== */
+const NAMES_ILL="Open Window,CORTEX BREAK,CRUSH,IRONclub (crmsn),TRUE SCHAFS,DARK SHEEP,Oxygen Shotgun,Carmine Bullet,SUPER BIRTHDAY LEVEL,Tax Evasion,CYCLOLCYC,Formosa,Domba,Tormented,IRONclub (thegqc),Celestial Emperor,Red blade,Lunar Empress,Wistfully,Homege,Schafs II,Tob odin,MINUSdynamix,Fear Factory [Old Version],Tarsorado Demon,Bare Steel,Rainy Day,Ballistic wistfully,Rampant Circles,Scotophobia,Ganja Wizard,Fartscapes,paranormal express,Desideration,mute evasion [Old Version],deadly deimos,Cyberphobia,THE LIMIT,METH DEATH X,Psychomaki [Unnerfed],The Golden,Kalculus 101,kaleidoscope,C*M,Chromology,Deep Pressure,Joke Resubmission,Unwind [Old Version],Silent Engine I,Heart of Lilac,Venom Legend,Quadrexom,Shipping,Everyone never clear,firefly,Insomnium,wistfully [Old Version],joke submission,The Hell Heaven,BtSk Legend,Transfinite Void,P*SS,MUTEclub [Old Version],Mystic Chaoz,MINUStheory,Six Paths of Pain,Ku259Half-Life,Katoraji,The Squall,Nivel de Silencio,DeepWeb,Ballistic Machine,I am no human,{ Irukandji },Silent Circles [Unnerfed],Omega Circles,NU Silent Skrillex,Silent Skrillex,Quebec 4,The Twilight Zone,Reverie,Miss Massacre,zXd Factory,H,Kingdom of Miracalis,AO,trap queen [Unreleased] [Old Version],WAR HORSE,Singularity,Omega Paracosm,arcturus [Unnerfed],Chaotic Circles XII,Crystal Unfunny,MINUSclub,SilentDemonPlanet Z,TAKYON,lookmyeyes,Sadolenti [Unnerfed],Parsing ERROR,lastheory [Unnerfed],Realm Of ???,The Final Circle,Ice Mirage,Cave themed level,Xane gets trippy,WASP 76b,youknowwhatthatmeans,Satanic Palm Mutes,Carmel Destiny,Comet Destroyer,Silentium Excelsus,iceberg,DINGUS DIMENSION,Crystal Dunes,CUTOFFYOURHANDS,smmdssckasrxv66p6,My F#cking Nuts,Detrimental Effect,Ghost,Parousia Diluvi,Satanic Palm Mutes [Old Version],Body dysmorphia,Sad Santa,Radiation Pressure,Acid Trip,1450,Sailent Discoworld,the poison tree,Death Dimension II,Hell to play II,Purple World,Swagman Adventures,56,omg its s o cold aaaaaaaaaaaaaaaa sav e mee pls,IceBLOOD WORLD,Silent Aquamarine,Sheep2Day,VERY SAD HUTOEW,Treasures of Ruin,rose,Back from the Grave,Dead Inside,OYMYAKON,Supreme Machine,Linquited,system,Xs and Os,Bohrium 107,saugen,joy".split(",");
+const F_ILL=[6000,6000,2400,2000,2021,7220,2000,240,712,1440,1974,20000,3000,2000,1616,1800,3600,3906,720,2666,3069,3333,1260,1200,4001,2000,240,3000,1200,2000,240,2026,1650,1666,1440,1038,360,3000,480,3000,1440,240,2000,1242,676,1440,1440,720,248,1440,1200,1558,2026,4000,720,1254,660,420,6969,1200,1260,464,1616,240,1200,666,999,240,585,720,1000,1177,750,513,540,480,720,720,1067,1200,720,997,6000,900,1200,720,1748,1585,5584,1800,1285,540,1696,1200,480,240,2001,960,360,300,2010,240,600,240,1088,240,969,970,720,720,300,306,660,888,999,666,360,480,480,240,840,15,1225,436,240,1622,240,240,460,240,600,483,600,240.001,3333,480,360,805,720,360,720,950,240,720,240,480,660,240,458,241];
+const FPS_ILL=new Set([1,4,10,11,12,13,21,24,25,28,30,33,38,39,40,41,43,44,48,59,66,71,72,82,98,105,109,117,131,135,137,139,141,143]);
+const ILL0=NAMES_ILL.map((n,i)=>({o:i+1,n,f:F_ILL[i]}));
+const ILLS=NAMES_ILL.map((n,i)=>({r:i+1,o:i+1,n,f:F_ILL[i],u:FPS_ILL.has(i+1)?"FPS":"TPS",id:null}));
+const mkT=a=>{a.forEach((t,i)=>t.min=i?a[i-1].max+1:1);return a};
+const CFG={main:{D,T,MU,VK:2500,VP:.7,ROUL:150,SEG,title:"Extreme Demon Casino"},
+ ill:{D:ILLS,
+ T:mkT([{k:"A",n:"Singular",max:4,w:.2,c:"#ff2b2b"},{k:"B",n:"Colapso",max:14,w:1,c:"#ff7a1a"},{k:"C",n:"Ruptura",max:35,w:3.8,c:"#ffcc33"},{k:"D",n:"Fratura",max:65,w:10,c:"#c75bff"},{k:"E",n:"Fissura",max:105,w:25,c:"#4fc3f7"},{k:"F",n:"Resíduo",max:150,w:60,c:"#9aa0a6"}]),
+ MU:[{n:"",x:1},{n:"Congelado",x:.6,c:"#7fd4ff",p:1.8},{n:"Corrompido",x:.75,c:"#9b6bff",p:1.5},{n:"Instável",x:.9,c:"#b5b5b5",p:1.2},{n:"Estável",x:1.3,c:"#8be28b",p:1},{n:"Calibrado",x:1.8,c:"#ffe066",p:.6},{n:"Frame Perfect",x:2.6,c:"#ffa94d",p:.35},{n:"Sem Hit",x:4,c:"#ff6b6b",p:.15},{n:"Possível",x:7,c:"#ff4fa3",p:.07},{n:"Verificado",x:12,c:"#4dffd2",p:.03},{n:"Top 1 Teórico",x:25,c:"#ffffff",p:.01}],
+ VK:3000,VP:.6,ROUL:250,SEG:"FEFDFECFEDFBFEFDFAFC".split(""),title:"Impossible Level List"}};
+CFG.ill.T[5].max=CFG.ill.D.length;
+if(S.slots.ill.v!=3){if(S.slots.ill.v==2){const qm=[...ILL0].sort((a,b)=>Math.pow(1/b.o,.6)*Math.pow(b.f/500,.4)-Math.pow(1/a.o,.6)*Math.pow(a.f/500,.4)).map(x=>x.o);const o={},m={};
+ for(const k in S.slots.ill.own){const nk=qm[k-1]||k;o[nk]=(o[nk]||0)+S.slots.ill.own[k]}
+ for(const k in S.slots.ill.mt){const[r,mu]=k.split(":"),nk=(qm[r-1]||r)+":"+mu;m[nk]=(m[nk]||0)+S.slots.ill.mt[k]}
+ S.slots.ill.own=o;S.slots.ill.mt=m}S.slots.ill.v=3}
+function applyMode(m){const c=CFG[m];S.mode=m;VALS=null;D=c.D;T=c.T;MU=c.MU;VK=c.VK;VP=c.VP;ROUL=c.ROUL;SEG=c.SEG;MUT_TOT=MU.slice(1).reduce((a,x)=>a+x.p,0);
+ S.own=S.slots[m].own;S.mt=S.slots[m].mt;S.pity=S.slots[m].pity||0;
+ document.body.classList.toggle("ill",m=="ill");$("#ttl").textContent=c.title;document.title=c.title;$("#modebtn").textContent=m=="ill"?"← Voltar à Demonlist":"Impossible List →";
+ wc.style.transition="none";rot=0;wc.style.transform="rotate(0deg)";void wc.offsetWidth;wc.style.transition="";drawWheel();fillRar();fillMu(m=="ill"?"#illmu":"#mulist");buildNav();grid();hNew();ui()}
+function setMode(m){if(busy)return toast("Espere a roleta parar");save();applyMode(m);save()}
+$("#modebtn").onclick=()=>setMode(S.mode=="ill"?"main":"ill");
+/* torre */
+let tw=null;const TWM=k=>Math.floor(.94*Math.pow(1.5,k)*100)/100;
+function twDraw(){$("#twrow").innerHTML=[0,1,2].map(i=>`<button data-d="${i}">🚪</button>`).join("");$("#twfl").innerHTML=[...Array(8)].map((_,i)=>`<i class="${i<tw.k?"f":""}"></i>`).join("");
+ $("#twinfo").textContent=`Andar ${tw.k+1}/8 • x${TWM(tw.k).toFixed(2)} • próximo x${TWM(tw.k+1).toFixed(2)}`;$("#twcash").disabled=tw.k==0}
+function twEnd(){tw.done=true;sfx("coin");const w=Math.floor(tw.v*TWM(tw.k));S.coins+=w;save();$("#twrow").innerHTML="";$("#twinfo").textContent=`Sacou no andar ${tw.k}: x${TWM(tw.k).toFixed(2)} (+${w-tw.v})`;$("#twcash").disabled=true;if(tw.k>=4)confetti("#ff4a1c")}
+$("#twgo").onclick=()=>{if(tw&&!tw.done)return;const v=bet("#twbet");if(!v)return;tw={v,k:0,bad:rnd(0,2),done:false};twDraw()};
+$("#twrow").onclick=e=>{const b=e.target.closest("[data-d]");if(!b||!tw||tw.done)return;const i=+b.dataset.d;
+ if(i==tw.bad){tw.done=true;sfx("lose");$$("#twrow button").forEach((x,j)=>{x.disabled=true;x.textContent=j==tw.bad?"💀":"✓";if(j==i)x.classList.add("bad")});$("#twinfo").textContent=`Caiu na armadilha no andar ${tw.k+1}! Perdeu ${tw.v}`;$("#twcash").disabled=true;save()}
+ else{sfx("tick");tw.k++;tw.bad=rnd(0,2);if(tw.k==8)twEnd();else twDraw()}};
+$("#twcash").onclick=()=>{if(tw&&!tw.done&&tw.k>0)twEnd()};
+/* frame perfect */
+let fpS=null;
+$("#fpgo").onclick=()=>{if(fpS)return;const v=bet("#fpbet");if(!v)return;fpS={v,t0:performance.now(),sp:2+Math.random()*1.2,p:0};$("#fpres").textContent="Pare o cursor no centro!";$("#fpjump").disabled=false;$("#fpgo").disabled=true;
+ const loop=t=>{if(!fpS)return;const x=((t-fpS.t0)/1000*fpS.sp)%2;fpS.p=x<1?x:2-x;$("#fpcur").style.left=fpS.p*100+"%";fpS.raf=requestAnimationFrame(loop)};fpS.raf=requestAnimationFrame(loop)};
+$("#fpjump").onclick=()=>{if(!fpS)return;cancelAnimationFrame(fpS.raf);const d=Math.abs(fpS.p-.5),v=fpS.v,m=d<.02?5:d<.05?2:d<.1?1.2:0,w=Math.floor(v*m);S.coins+=w;save();
+ $("#fpres").textContent=m?`${m==5?"FRAME PERFECT!":m==2?"Quase perfeito!":"Raspando"} x${m} (${w-v>=0?"+":""}${w-v})`:`Errou por ${Math.round(d*100)}%. Perdeu ${v}`;if(m>=2)confetti("#ff4a1c");else sfx(m?"coin":"lose");fpS=null;$("#fpjump").disabled=true;$("#fpgo").disabled=false};
+/* fusão */
+function fuSel(){const o=Object.keys(S.own).map(Number).filter(r=>S.own[r]>=3).sort((a,b)=>(D[a-1].o||a)-(D[b-1].o||b));$("#fusel").innerHTML=o.length?o.map(r=>`<option value="${r}">#${D[r-1].o||r} ${D[r-1].n} (x${S.own[r]})</option>`).join(""):"<option value=''>Nenhum demon com 3+ cópias</option>"}
+$("#fugo").onclick=()=>{const r=+$("#fusel").value;if(!r||r==1)return toast(r==1?"O #1 já é o topo!":"Você precisa de 3 cópias iguais");S.own[r]-=3;if(!S.own[r])delete S.own[r];
+ if(Math.random()<.4){const nr=wpick(Math.max(1,Math.floor(r*.5)),r-1),d={...D[nr-1],m:rollMut()};addC(d);save();reveal(d,"A FUSÃO FUNCIONOU!")}else{toast("A fusão falhou: as 3 cópias foram perdidas");save()}fuSel()};
+
+/* ===== jogos reais de cassino (modo ILL) ===== */
+const SU=["♠","♥","♦","♣"],RK=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const bjVal=h=>{let t=0,a=0;h.forEach(c=>{const r=c%13;t+=r==0?11:r>=10?10:r+1;if(r==0)a++});while(t>21&&a){t-=10;a--}return t};
+const bjC=c=>{const s=c/13|0;return `<span class="pc ${s==1||s==2?"rd":""}">${RK[c%13]}${SU[s]}</span>`};
+let bj=null;
+function bjRender(){const hide=!bj.over;$("#bjd").innerHTML=bj.d.map((c,i)=>hide&&i==1?'<span class="pc bk">?</span>':bjC(c)).join("")+`<small>${hide?"":bjVal(bj.d)}</small>`;$("#bjp").innerHTML=bj.p.map(bjC).join("")+`<small>${bjVal(bj.p)}</small>`;
+ $("#bjhit").disabled=$("#bjstand").disabled=bj.over;$("#bjdbl").disabled=bj.over||bj.p.length!=2||S.coins<bj.v}
+function bjFinish(){bj.over=true;const pv=bjVal(bj.p);if(pv<=21)while(bjVal(bj.d)<17)bj.d.push(bj.deck.pop());
+ const dv=bjVal(bj.d),nat=bj.p.length==2&&pv==21&&!bj.dbl,dnat=bj.d.length==2&&dv==21;let w=0,msg;
+ if(pv>21)msg="Estourou!";else if(nat&&!dnat){w=Math.floor(bj.v*2.5);msg="Blackjack!"}else if(dv>21||pv>dv){w=bj.v*2;msg="Você ganhou!"}else if(pv==dv&&!(dnat&&!nat)){w=bj.v;msg="Empate, aposta devolvida."}else msg="A banca ganhou.";
+ S.coins+=w;save();bjRender();$("#bjres").textContent=`${msg} ${w>bj.v?"+"+(w-bj.v):w==bj.v?"":"-"+bj.v}`;if(w>bj.v)confetti("#ff4a1c");else sfx(w==bj.v?"click":"lose")}
+$("#bjgo").onclick=()=>{if(bj&&!bj.over)return;const v=bet("#bjbet");if(!v)return;const deck=[...Array(52).keys()];for(let i=51;i>0;i--){const j=rnd(0,i);[deck[i],deck[j]]=[deck[j],deck[i]]}
+ bj={v,deck,p:[deck.pop(),deck.pop()],d:[deck.pop(),deck.pop()],over:false,dbl:false};$("#bjres").textContent="";bjRender();if(bjVal(bj.p)==21||bjVal(bj.d)==21)bjFinish()};
+$("#bjhit").onclick=()=>{if(!bj||bj.over)return;bj.p.push(bj.deck.pop());if(bjVal(bj.p)>=21)bjFinish();else bjRender()};
+$("#bjstand").onclick=()=>{if(bj&&!bj.over)bjFinish()};
+$("#bjdbl").onclick=()=>{if(!bj||bj.over||bj.p.length!=2||S.coins<bj.v)return;S.coins-=bj.v;bj.v*=2;bj.dbl=true;bj.p.push(bj.deck.pop());bjFinish()};
+/* roleta europeia */
+const RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const EB={red:["Vermelho",2,n=>RED.has(n)],blk:["Preto",2,n=>n>0&&!RED.has(n)],even:["Par",2,n=>n>0&&n%2==0],odd:["Ímpar",2,n=>n%2==1],low:["1–18",2,n=>n>=1&&n<=18],high:["19–36",2,n=>n>=19],d1:["1ª dúzia (1–12)",3,n=>n>=1&&n<=12],d2:["2ª dúzia (13–24)",3,n=>n>=13&&n<=24],d3:["3ª dúzia (25–36)",3,n=>n>=25],num:["Número exato",36,null]};
+$("#ebt").innerHTML=Object.keys(EB).map(k=>`<option value="${k}">${EB[k][0]}</option>`).join("");
+$("#ebt").onchange=()=>$("#ebn").style.display=$("#ebt").value=="num"?"":"none";
+let ebB=false;
+$("#ebgo").onclick=()=>{if(ebB)return;const t=$("#ebt").value,nn=Math.floor(+$("#ebn").value);if(t=="num"&&!(nn>=0&&nn<=36))return toast("Escolha um número de 0 a 36");const v=bet("#ebbet");if(!v)return;
+ ebB=true;const el=$("#ebw");el.className="";const iv=setInterval(()=>el.textContent=rnd(0,36),70);$("#ebres").textContent="";
+ setTimeout(()=>{clearInterval(iv);const r=rnd(0,36);el.textContent=r;el.className=r==0?"g":RED.has(r)?"r":"k";const win=t=="num"?r==nn:EB[t][2](r),pay=v*EB[t][1];if(win)S.coins+=pay;save();ebB=false;
+  $("#ebres").textContent=win?`Saiu ${r}. Ganhou +${pay-v}`:`Saiu ${r}. Perdeu ${v}`;if(win&&EB[t][1]>=3)confetti("#ff4a1c");else sfx(win?"coin":"lose")},1800)};
 /* fundo animado */
-$("#bg").innerHTML=Array.from({length:22},()=>`<i style="--x:${rnd(0,98)}%;--s:${rnd(18,60)}px;--d:${rnd(12,28)}s;--c:hsl(${rnd(280,350)} 90% 60%);animation-delay:-${rnd(0,20)}s"></i>`).join("");
 /* tenta pegar IDs reais da AREDL (se o navegador permitir) */
-fetch(AREDL_API).then(r=>r.json()).then(a=>{(a.data||a).forEach(l=>{const d=D.find(x=>x.n.toLowerCase()==String(l.name).toLowerCase());if(d&&l.level_id)d.id=l.level_id});grid();hlNew()}).catch(()=>{});
+fetch(AREDL_API).then(r=>r.json()).then(a=>{const mp=new Map(CFG.main.D.map(x=>[x.n.toLowerCase(),x]));(a.data||a).forEach(l=>{const d=mp.get(String(l.name).toLowerCase());if(d&&l.level_id)d.id=l.level_id});grid();hlNew()}).catch(()=>{});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-imgs();drawWheel();hlNew();ui();
+imgs();drawWheel();hlNew();hNew();buildNav();if(S.mode=="ill")applyMode("ill");ui();
 </script></body></html>
